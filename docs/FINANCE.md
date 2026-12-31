@@ -1,0 +1,10 @@
+# Financeiro automático — PokeAfk Deck 0.1.17 (Matz)
+
+- Abra **Financeiro** no menu lateral. Não é necessário configurar as contas individualmente nem abrir o inventário. O Deck usa os saldos que o jogo envia às contas abertas, inclusive quando o Deck está na bandeja.
+- Selecione todas as contas ou uma delas, a moeda (dinheiro do jogo, gemas ou diamantes) e hoje / 7 / 30 / 90 dias. O histórico de 15 minutos já salvo no Dashboard é reutilizado.
+- O ranking usa a diferença entre a primeira e a última leitura disponível no período. Variações positivas não demonstram lucro de farm; gastos, trocas, vendas e outros fatores podem alterar o saldo.
+- Aumentos e reduções são diferenças consecutivas observadas a partir desta versão. Um primeiro saldo, uma reconexão ou reabertura do aplicativo estabelece uma nova base, sem contar a diferença durante a ausência como entrada/saída. Diferenças podem agregar operações, não constituem extrato.
+- A tabela diária compara primeira e última leitura DENTRO do dia. Aumentos/reduções são contabilizados no momento da leitura, inclusive se o intervalo começar no dia anterior. Dias ausentes não são preenchidos.
+- Mercado identificado: quando o jogo envia marketHistory, usa somente vendas/compras com identidade exata do próprio avatar e valor explicitamente informado. Vendas usam valor líquido; compras, valor bruto informado pelo jogo. Não requisita histórico nem abre painel automaticamente; se não houver mensagem suficiente, a seção fica sem operações confirmadas. Não deduz a moeda de marketDeal. Não soma operações de mercado às diferenças de carteira.
+- Dados permanecem no AppData, arquivo financeiro-v1.json (90 dias, até 1000 movimentações recentes e 12000 transações identificadas). Exportação JSON respeita filtros. Saldos antigos podem não refletir o valor atual; consulte a hora da leitura. Ao sair de uma conta pelo Deck, o Financeiro inicia nova base no slot; a troca detectável do nome próprio faz o mesmo. A coleta não lê senhas ou tokens, não compra, não vende e não altera Hunts.
+- O Otimizador de Hunts foi retirado por completo. A página Hunts anterior foi mantida.

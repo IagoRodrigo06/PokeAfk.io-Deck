@@ -1,0 +1,20 @@
+/* Entra na página do pokeAFK: números de loja, bolsa e mercado maiores, com letra limpa e contorno escuro. Só aparência. */
+:is(.bag-n, .bag-price b, .bag-money > b, .mw-money > span, .mart-price, .mk-coin-n b, .mk-gem-n b, .mk-lv, .mk-ivs b, .mk-oc-iv > b, .mk-oc-iv > small, .mk-stat > b,
+  .dz-price, .dz-gem-line > b, .dz-confirm-price, .pcx-price, .bp2-short-price b, .zo-price, .zc-single-price) {
+  font-family: "Segoe UI", "Noto Sans", system-ui, sans-serif !important; font-weight: 900 !important; font-variant-numeric: tabular-nums;
+  color: #fff !important; -webkit-text-stroke: .24em #0c1438 !important; paint-order: stroke fill !important; stroke-linejoin: round;
+  letter-spacing: .055em !important; text-shadow: none !important; opacity: 1 !important;
+}
+.bag-n { font-size: 27px !important; line-height: 1.15 !important; }
+html.m-land .bag-n { font-size: 19px !important; }
+:is(.bag-money > b, .mw-money > span) { font-size: 22px !important; }
+.mart-price { font-size: 23px !important; }
+:is(.mk-coin-n b, .mk-gem-n b) { font-size: 21px !important; }
+.mk-ivs b { font-size: 18px !important; line-height: 1.25 !important; }
+:is(.mk-lv, .mk-oc-iv > b, .mk-oc-iv > small) { font-size: 16px !important; }
+.mk-lv { background: #2f55a8 !important; }
+:is(.bag-money > b, .mw-money > span, .mart-price, .mk-coin-n b, .pcx-price, .mk-ivs b.perfect) { color: #ffe04f !important; }
+:is(.bag-gems > b, .bag-price b.blue, .dz-gem-line > b) { color: #a8e0ff !important; }
+:is(.mk-gem-n b, .bag-price b.green, .mk-oc-iv.hi > small) { color: #7dffa6 !important; }
+/* ícones e textos comuns dentro dessas caixas não levam contorno */
+:is(.mk-stat > b, .dz-price, .zc-single-price) :is(small, svg) { -webkit-text-stroke: 0 !important; }

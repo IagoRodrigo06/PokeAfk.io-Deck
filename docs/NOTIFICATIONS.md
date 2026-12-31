@@ -1,0 +1,31 @@
+# Central de notificações inteligentes — PokeAfk Deck 0.1.21 (Matz)
+
+Abra **Alertas** no menu lateral ou pelo menu do ícone na bandeja. Histórico local de até 500 alertas / 30 dias, categorias, conta, prioridade, pesquisa, leitura individual ou em massa e exportação JSON. O indicador apresenta o total de alertas não lidos. O monitoramento continua com o Deck oculto, mas exige que ele esteja executando.
+
+## Fontes dos alertas
+- Shiny capturado: evento de captura identificado como próprio pelo jogo (entidade e jogador conhecidos). Shiny observado é uma categoria diferente. Se a origem não estiver clara, a Central não afirma que houve captura própria.
+- Pokémon valioso: novo UID após leitura completa do time e caixa, Shiny ou IV total >= 170 ou avaliação de IV útil >= 95% (limites editáveis, critérios alternativos). Não notifica a coleção inicial; movimentação entre caixa e time não é nova aquisição. O valor é potencial de IV, não preço de mercado. Um Shiny capturado pode gerar alerta de captura e também de novo exemplar valioso, informações distintas. Sem IV ou identificação suficientes, não inventa classificação. Reinício/reconexão estabelecem uma nova base.
+- Mercado: alertas do radar e da inteligência de mercado quando estas funções geram alertas. Deduplica anúncio e preço observados entre fontes quando a identificação é equivalente. Teste fictício do Radar não é enviado ao Discord.
+- Recursos baixos, eventos e raids, ovos prontos, saúde de contas e atualização: avisos gerados pelos módulos existentes. Seus próprios filtros e ativação continuam valendo. O histórico local começa nesta versão, não importa avisos antigos.
+- Windows e Discord selecionáveis por categoria. Os avisos Windows respeitam também as permissões existentes. Os toasts/sons anteriores do Deck permanecem. Estado "solicitado" indica chamada à notificação Windows, não confirmação de visualização.
+
+## Discord no celular
+1. Abra seu servidor Discord e crie um canal de texto privado de alertas.
+2. Configurações do servidor → Integrações → Webhooks → Novo webhook. Escolha o canal, copie a URL.
+3. No Deck, Alertas → Discord, cole a URL e pressione Salvar webhook. O Deck armazena a URL separadamente, criptografada pelo safeStorage do Electron, sem incluí-la no histórico, configuração pública ou exportação. Se a proteção estiver indisponível, não salva. Não compartilhe a URL.
+4. Clique Enviar teste (envia uma mensagem real mesmo sem ativar o envio automático). Aguarde confirmação. Depois marque "Enviar alertas automaticamente ao Discord", escolha categorias e salve preferências.
+5. No celular, abra o canal, configure notificações para todas as mensagens e permita notificações para o Discord no sistema. Se quiser uma menção direta ao próprio usuário, ative o modo desenvolvedor no Discord, copie seu ID de usuário e informe no campo opcional do Deck; somente esse ID é permitido para menções. Não é preciso login, senha, bot ou token de conta Discord.
+6. A entrega ao servidor Discord não garante push no celular: depende de permissões do sistema, configuração do canal, modo silencioso, atividade em outros dispositivos, internet e regras do Discord.
+
+O webhook aceita apenas HTTPS em discord.com, URL padrão de webhook sem parâmetros. A entrega usa confirmação do servidor, fila de até 100 mensagens em memória, intervalo mínimo de 1,5 s e espera por HTTP 429. Erro de rede sem confirmação não é reenviado automaticamente para evitar duplicatas. Webhook inválido/desautorizado desativa envio automático. A fila não é persistida ao fechar; itens antigos podem expirar (10 min). Mudar ou remover webhook cancela mensagens pendentes; uma solicitação já em andamento pode ter sido enviada. Não há redirecionamentos, nem registro do segredo nos avisos. Discord recebe conteúdo de alerta, categoria/conta e horário; use um canal privado. A integração não acessa o servidor do jogo, nem altera a conta, e não envia antes de ser configurada e habilitada, exceto teste solicitado explicitamente.
+
+## Celular sem Discord — ntfy (0.1.21)
+1. Instale o aplicativo ntfy no Android ou iOS (https://ntfy.sh/).
+2. Deck → Alertas → Notificações no celular · ntfy → **Gerar conexão**.
+3. Use **Mostrar QR** com um leitor de QR do celular para copiar o texto (o QR contém apenas o tópico), ou **Copiar tópico** e transfira-o privadamente. No app ntfy, toque +, informe esse tópico no servidor padrão ntfy.sh e inscreva-se. Autorize as notificações do sistema.
+4. Clique **Enviar teste** no Deck. O estado “Teste aceito pelo ntfy” confirma a aceitação pelo servidor, não o recebimento no celular.
+5. Marque “Enviar alertas automaticamente ao celular”, escolha as categorias na coluna Celular e clique **Salvar preferências**. Pode manter o Discord ou desativá-lo separadamente.
+
+A conexão padrão gera um tópico com 160 bits aleatórios e usa o serviço ntfy.sh por HTTPS. O tópico não é acesso autenticado: qualquer pessoa que o descubra pode ler e publicar. Não compartilhe tópico ou QR. Para privacidade efetiva, reserve um tópico com acesso restrito no ntfy e use “Usar tópico existente / autenticado”, informando o tópico e um token com permissão de publicar; no celular entre na sua conta ntfy e tenha permissão de leitura. O token nunca entra no QR. Tópico/token guardados no arquivo ntfy-connection.enc pela proteção do Electron; não saem na exportação JSON. Não são enviados dados de login do jogo. O ntfy recebe texto de alerta, conta por número, título, prioridade e categoria representada por tag. Links são omitidos e o teste fictício do radar não é transmitido.
+
+As filas Discord e ntfy são independentes (100 alertas em memória por destino, até 10 minutos), envio automático após configuração explícita, prioridade normal ou alta; sem repetir avisos quando a rede falha sem confirmação. HTTP 429 aguarda e tenta novamente até 3 vezes. HTTP 401/403 desativa envio automático ntfy para correção do acesso. Remover ou substituir conexão cancela a fila; solicitação já em andamento pode ter sido aceita. O Deck precisa estar executando com internet e o aparelho precisa permitir notificações; entrega também depende dos limites e da disponibilidade do ntfy e configurações do celular. Documentação: https://docs.ntfy.sh/subscribe/phone/ e https://docs.ntfy.sh/publish/.

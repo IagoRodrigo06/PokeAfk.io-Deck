@@ -1,0 +1,45 @@
+# Dependencies / build output
+node_modules/
+dist/
+out/
+coverage/
+*.exe
+*.msi
+*.asar
+*.zip
+*.log
+
+# Local secrets and account/session data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.token
+*.secret
+/pokeafk-deck-dados.json
+/deck-extensions/
+/Partitions/
+/Default/
+/Local Storage/
+/Session Storage/
+/Cookies
+/Network/
+/Cache/
+/Code Cache/
+/GPUCache/
+/User Data/
+/AppData/
+/diagnostico*.json*
+/motor-*.json
+/pokeafk-*.json
+
+# Tools
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc

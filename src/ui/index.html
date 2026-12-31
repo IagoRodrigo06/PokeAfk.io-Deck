@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://pokeafk.io; media-src 'self' data:">
+<title>PokeAfk Deck</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="gba.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body class="t-contas">
+<div class="bg-glow" aria-hidden="true"></div>
+<header class="topbar">
+  <button class="ib side-toggle" id="sideToggle" title="Esconder ou mostrar a barra lateral"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg></button>
+  <div class="brand"><img class="app-logo" src="../../assets/app-icon.png" alt=""><b>POKEAFK</b><em> DECK</em><small id="ver"></small><span class="beta" title="Edição gratuita e de código aberto">COMMUNITY</span></div>
+  <span class="credit">Feito por <b>Matz</b></span>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div class="top-ctl" id="contasCtl">
+    <div class="seg" id="layoutSeg">
+      <button data-mode="grid" class="on" title="Grade 2×2">▦ 2×2</button>
+      <button data-mode="focus" data-f="0" title="Só a conta 1">1</button><button data-mode="focus" data-f="1" title="Só a conta 2">2</button><button data-mode="focus" data-f="2" title="Só a conta 3">3</button><button data-mode="focus" data-f="3" title="Só a conta 4">4</button>
+    </div>
+    <button class="ghost sm" id="openAll">Abrir as 4</button>
+    <button class="ghost sm sync" id="syncAll" title="Abre as contas fechadas, recarrega as 4 juntas, iguala o zoom pela Conta 1 e relê time e PC"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 6 6 0 0 1-.7 2.8l1.5 1.5A8 8 0 0 0 20 12a8 8 0 0 0-8-8zm0 14a6 6 0 0 1-6-6c0-1 .25-1.97.7-2.8L5.2 7.7A8 8 0 0 0 4 12a8 8 0 0 0 8 8v3l4-4-4-4z"/></svg>ATUALIZAR TODAS</button>
+  </div>
+  <div class="sw-ctl" title="Imagem do jogo nas 4 contas. Cada conta também tem o próprio botão."><span>🖥️ <em>Imagem</em></span><div class="sw" id="imgSeg"><button data-v="original">Original</button><button data-v="4k">4K</button></div></div>
+  <button class="mute" id="evToggle" title="Mostrar ou esconder o painel de raids e eventos ao lado das contas"><i>🔔</i><span>Eventos</span></button>
+  <div class="mutes">
+    <button class="mute" id="muteGame" title="Silencia o som dos jogos. Os avisos do PokeAfk Deck (shiny, radar) continuam tocando."><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg><span>Mute jogo</span></button>
+    <button class="mute" id="muteAll" title="Silencia tudo: o som dos jogos e os avisos do PokeAfk Deck."><svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.45 2.45c.03-.2.05-.42.05-.65zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg><span>Mute all</span></button>
+  </div>
+  <button class="upd" id="updPill" hidden title="Ver novidades e atualizar"><b>NOVA VERSÃO</b><span></span></button>
+  <div class="engine" id="engineChip" title="Motor de cálculo"><i></i><span>Motor iniciando…</span></div>
+</header>
+<aside class="side">
+  <div class="side-scroll">
+  <nav id="nav">
+    <button data-tab="contas" class="on"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Contas</span></button>
+    <button data-tab="dashboard"><span class="deck-nav-ico">▥</span><span>Dashboard</span></button>
+    <button data-tab="notificacoes"><span class="deck-nav-ico">♢</span><span>Alertas</span><b class="badge" id="ntBadge" hidden>0</b></button>
+    <button data-tab="saude"><span class="deck-nav-ico">♥</span><span>Saúde</span><b class="badge" id="heBadge" hidden>0</b></button>
+    <button data-tab="recursos"><span class="deck-nav-ico">▦</span><span>Recursos</span><b class="badge" id="rwBadge" hidden>0</b></button>
+    <button data-tab="financeiro"><span class="deck-nav-ico">₽</span><span>Financeiro</span></button>
+    <button data-tab="colecao"><span class="deck-nav-ico">◈</span><span>Coleção</span></button>
+    <button data-tab="hunts"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg><span>Hunts</span></button>
+    <button data-tab="dados"><span class="deck-nav-ico">▤</span><span>Dados</span></button>
+    <button data-tab="calc"><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 5v4h8V5zM8 12h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2zM8 16h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2z"/></svg><span>Calcular</span></button>
+    <button data-tab="levels"><span class="deck-nav-ico">↗</span><span>Metas XP</span></button>
+    <button data-tab="farm"><svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zM5 10h3v8H5zm5-6h3v14h-3zm5 9h3v5h-3z"/></svg><span>Farm XP</span></button>
+    <button data-tab="eventos"><svg viewBox="0 0 24 24"></svg><span>Eventos</span><b class="badge" id="evBadge" hidden>0</b></button>
+    <button data-tab="radar"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4zm0 4a2 2 0 1 0 2 2l7-7-1.4-1.4z"/></svg><span>Mercado</span><b class="badge" id="radarBadge" hidden>0</b></button>
+    <button data-tab="bolsa"><svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h2V6a2 2 0 0 1 2-2zm0 3h6V6H9zm-4 4v2h14v-2z"/></svg><span>Bolsa</span></button>
+    <button data-tab="hist"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L15 10h7V3l-2.64 2.64A9 9 0 0 0 13 3zm-1 5v5l4 2.5.8-1.3-3.3-2V8z"/></svg><span>Histórico</span></button>
+    <button data-tab="guia"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.3 5.2 7.9 4.5 5 4.5c-1 0-2 .1-3 .3v14.4c1-.2 2-.3 3-.3 2.9 0 5.3.7 7 2 1.7-1.3 4.1-2 7-2 1 0 2 .1 3 .3V4.8c-1-.2-2-.3-3-.3-2.9 0-5.3.7-7 2zm-1 11.6c-1.6-.8-3.6-1.2-6-1.2-.3 0-.7 0-1 .1V6.6l1-.1c2.3 0 4.3.5 6 1.5zm9-1.1c-.3-.1-.7-.1-1-.1-2.4 0-4.4.4-6 1.2V8c1.7-1 3.7-1.5 6-1.5l1 .1z"/></svg><span>Guia</span></button>
+    <button data-tab="lives"><span class="deck-nav-ico">◉</span><span>Lives</span></button>
+    <button data-tab="extensoes"><span class="deck-nav-ico">▦</span><span>Extensões</span></button>
+    <button data-tab="ajustes"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>Ajustes</span></button>
+  </nav>
+  <nav id="navGames" aria-label="Meus jogos"></nav>
+  </div>
+  <div class="side-foot" title="Sem compras automáticas. Login só no site oficial."><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg><span>Seguro</span></div>
+</aside>
+
+<main id="main">
+  <div class="watermark" aria-hidden="true">PokeAfk Deck · Matz</div>
+  <!-- CONTAS -->
+  <section id="tab-contas" class="tab on">
+    <div class="grid4" id="grid"></div>
+    <aside class="panel ev-side" id="evPanel"><div class="barra red">Raids e eventos<button class="ib" id="evHide" title="Esconder este painel">✕</button></div>
+      <div id="evSide"></div><div class="ev-how"><b>Como avisar</b>
+      <label class="evs"><span>Aviso no Windows</span><span class="switch"><input type="checkbox" data-evs="evNotify"><span></span></span></label>
+      <label class="evs"><span>Som</span><span class="switch"><input type="checkbox" data-evs="evSound"><span></span></span></label>
+      <label class="evs"><span>Só raids que posso entrar</span><span class="switch"><input type="checkbox" data-evs="evOnly"><span></span></span></label></div><div id="evNote"></div></aside>
+  </section>
+
+  <section id="tab-dashboard" class="tab">
+    <div class="db-head"><div><h1>Dashboard geral</h1><p class="muted" id="dbTime">Aguardando dados…</p></div><div class="db-tools"><label>Conta<select id="dbAccount"><option value="">Todas as contas</option></select></label><label>Período<select id="dbDays"><option value="1">Hoje</option><option value="7" selected>7 dias</option><option value="30">30 dias</option></select></label><button id="dbRefresh" class="ghost">Atualizar</button><button id="dbExport" class="ghost">Exportar JSON</button></div></div>
+    <div id="dbFeedback" class="fine" aria-live="polite"></div>
+    <div class="db-metrics" id="dbMetrics"></div>
+    <div class="db-section-head"><h2>Visão por conta</h2><span class="muted">Últimas informações recebidas</span></div>
+    <div class="db-accounts" id="dbAccounts"></div>
+    <div class="db-lower">
+      <div class="panel db-panel db-chart-panel">
+        <div class="db-section-head"><div><h2>Evolução por conta</h2><p id="dbChartNote" class="muted"></p></div><label><select aria-label="Métrica do gráfico" id="dbMetric"><option value="money">Dinheiro ₽</option><option value="gems">Gemas</option><option value="diamonds">Diamantes</option><option value="xp">XP acumulado</option><option value="level">Nível do treinador</option></select></label></div>
+        <div id="dbLegend" class="db-legend"></div>
+        <div class="db-chart-wrap"><canvas id="dbChart" width="1000" height="260" role="img" aria-label="Evolução diária por conta"></canvas><p id="dbChartEmpty" class="empty" hidden>Sem observações suficientes para esta métrica.</p></div>
+        <details><summary>Ver valores diários</summary><div class="table-wrap db-series-table"><table class="tbl"><thead id="dbSeriesHead"></thead><tbody id="dbSeriesBody"></tbody></table></div></details>
+      </div>
+      <div class="panel db-panel"><div class="db-section-head"><h2>Rendimento das Hunts</h2><span class="muted">XP/h observado</span></div><div id="dbRank" class="db-rank"></div><p class="fine">Somente Hunts de contas conectadas, observadas nos últimos 3 minutos. A taxa é a média da sessão reportada pelo jogo, não previsão nem confirmação de caça ativa.</p></div>
+    </div>
+    <div class="panel db-panel"><div class="db-section-head"><h2>Desempenho no período</h2><span class="muted">Primeira e última leitura disponíveis</span></div><div class="table-wrap"><table class="tbl db-performance"><thead><tr><th>Conta</th><th>Variação ₽</th><th>Variação gemas</th><th>XP observado</th><th>Níveis</th><th>Capturas</th><th>Shiny capturados</th><th>Sessões iniciadas</th></tr></thead><tbody id="dbPerformance"></tbody></table></div><p class="fine">Variação de saldo é líquida, incluindo gastos e transferências; não representa ganhos de farm. XP só é comparado quando corresponde à curva acumulada e não regride. O histórico se refere ao slot da conta, não à identidade do jogador.</p></div>
+  </section>
+
+  <section id="tab-notificacoes" class="tab">
+    <div class="db-head"><div><h1>Central de notificações</h1><p id="ntStatus" class="muted">Alertas das quatro contas</p></div><div class="db-tools"><button id="ntReadAll" class="ghost">Marcar todas como lidas</button><button id="ntExport" class="ghost">Exportar histórico</button></div></div>
+    <div id="ntFeedback" class="fine" aria-live="polite"></div><div id="ntMetrics" class="db-metrics"></div>
+    <div class="db-lower nt-layout">
+      <div class="panel db-panel"><div class="db-section-head"><h2>Caixa de entrada</h2><span id="ntCount" class="muted"></span></div>
+        <div class="nt-filters"><label>Categoria<select id="ntCategory"><option value="">Todas</option></select></label><label>Conta<select id="ntAccount"><option value="">Todas</option><option value="1">Conta 1</option><option value="2">Conta 2</option><option value="3">Conta 3</option><option value="4">Conta 4</option><option value="global">Deck / geral</option></select></label><label>Estado<select id="ntState"><option value="">Todos</option><option value="unread">Não lidas</option><option value="high">Prioritárias</option><option value="failed">Envio externo falhou</option></select></label><label>Buscar<input id="ntSearch" type="search" placeholder="Pokémon, evento, item…"></label></div>
+        <div id="ntRows" class="nt-rows"></div><div class="rw-page"><button id="ntPrev" class="ghost">Anterior</button><span id="ntPage" class="muted"></span><button id="ntNext" class="ghost">Próxima</button></div>
+      </div>
+      <div class="nt-side">
+        <div class="panel db-panel nt-mobile"><div class="db-section-head"><h2>Notificações no celular · ntfy</h2><span id="ntMobileState" class="he-tag he-idle">Não configurado</span></div>
+          <p id="ntMobileStatus" class="muted"></p>
+          <p class="fine">1. Instale o ntfy no celular (Google Play ou App Store).<br>2. Gere uma conexão, copie o tópico ou leia o QR e inscreva-se nele no app ntfy (servidor ntfy.sh).<br>3. Envie um teste e habilite os alertas automáticos.</p>
+          <div class="nt-actions"><button id="ntMobileGenerate" class="ghost">Gerar conexão</button><button id="ntMobileCopy" class="ghost">Copiar tópico</button><button id="ntMobileQR" class="ghost">Mostrar QR</button><button id="ntMobileTest" class="ghost">Enviar teste</button></div>
+          <div id="ntMobileQRBox" hidden><canvas id="ntMobileCanvas" aria-label="QR Code do tópico ntfy"></canvas><p class="fine">Leia o código com um leitor de QR no celular e copie o texto para o campo Tópico no ntfy. Não compartilhe o código.</p></div>
+          <p class="fine">O tópico aleatório não é uma senha de acesso: qualquer pessoa que o conhecer pode ler ou publicar. Não compartilhe. Para acesso restrito, use um tópico reservado na sua conta ntfy.</p>
+          <details><summary>Usar tópico existente / autenticado</summary>
+            <label class="nt-field">Tópico no ntfy.sh<input id="ntMobileTopic" type="password" placeholder="Nome do tópico" autocomplete="off" spellcheck="false"></label>
+            <label class="nt-field">Token de acesso ntfy (opcional)<input id="ntMobileToken" type="password" autocomplete="off" spellcheck="false" placeholder="Token para publicar no tópico protegido"></label>
+            <div class="nt-actions"><button id="ntMobileSave" class="ghost">Salvar conexão</button><button id="ntMobileRemove" class="ghost">Remover conexão</button></div>
+          </details>
+          <label class="rw-check"><input id="ntMobile" type="checkbox"> Enviar alertas automaticamente ao celular</label>
+          <p class="fine">Escolha as categorias e salve as preferências abaixo. O PC deve continuar ligado, com Deck aberto e internet. Permita notificações no celular.</p>
+        </div>
+        <div class="panel db-panel"><div class="db-section-head"><h2>Discord</h2><span id="ntDiscordState" class="he-tag he-idle">Não configurado</span></div>
+          <p id="ntDiscordStatus" class="muted"></p>
+          <label class="nt-field">URL do webhook<input id="ntWebhook" type="password" placeholder="https://discord.com/api/webhooks/…" autocomplete="off" spellcheck="false"></label>
+          <div class="nt-actions"><button id="ntWebhookSave" class="ghost">Salvar webhook</button><button id="ntWebhookRemove" class="ghost">Remover</button><button id="ntTest" class="ghost">Enviar teste</button></div>
+          <p class="fine">Crie um webhook de um canal de texto privado no seu servidor. O teste envia uma mensagem real ao canal, mesmo com o envio automático desligado.</p>
+          <label class="rw-check"><input id="ntDiscord" type="checkbox"> Enviar alertas automaticamente ao Discord</label>
+          <label class="nt-field">ID do seu usuário Discord (opcional, para mencionar somente você)<input id="ntMention" placeholder="ID numérico" inputmode="numeric" autocomplete="off"></label>
+          <p class="fine">No celular, habilite as notificações do canal (todas as mensagens) e do aplicativo Discord. A entrega de mensagens não garante que o celular exiba o aviso.</p>
+        </div>
+        <div class="panel db-panel"><div class="db-section-head"><h2>Destinos dos alertas</h2></div><div class="nt-settings-table"><table class="tbl"><thead><tr><th>Categoria</th><th>Windows</th><th>Discord</th><th>Celular</th></tr></thead><tbody id="ntSettings"></tbody></table></div>
+          <h3>Critérios de Pokémon valioso</h3><div class="nt-filters nt-value"><label>IV total mínimo (0–186)<input id="ntIv" type="number" min="0" max="186" step="1"></label><label>IV útil mínimo (0–100%)<input id="ntScore" type="number" min="0" max="100" step=".1"></label></div>
+          <p class="fine">Shinies recém-observados e exemplares que atendam a um dos limites. Pokémon já presentes na leitura inicial não geram alertas. A origem da aquisição não é presumida.</p>
+          <button id="ntSave" class="ghost nt-save">Salvar preferências</button><p class="fine">O histórico local reúne todos os alertas gerados pelos módulos, independentemente do destino. Windows respeita também os ajustes anteriores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-saude" class="tab">
+    <div class="db-head"><div><h1>Central de saúde</h1><p id="heStatus" class="muted">Iniciando monitor…</p></div><div class="db-tools"><button id="heRefresh" class="ghost">Atualizar painel</button><button id="heExport" class="ghost">Exportar diagnóstico</button></div></div>
+    <div id="heFeedback" class="fine" aria-live="polite"></div><div id="heMetrics" class="db-metrics he-metrics"></div>
+    <div class="db-section-head"><h2>Contas e Hunts</h2><span class="muted">Estado da conexão e progresso observado</span></div><div id="heAccounts" class="db-accounts"></div>
+    <div class="db-lower">
+      <div class="panel db-panel"><div class="db-section-head"><h2>Alertas ativos</h2><span id="heActiveCount" class="muted"></span></div><div id="heAlerts" class="he-alerts"></div></div>
+      <div class="panel db-panel"><div class="db-section-head"><h2>Segundo plano</h2></div><div id="heBackground" class="he-bg"></div><p class="fine">Ocultar a renderização é um ajuste de desempenho, não um erro. Se o monitor ficar sem executar, a causa pode ser suspensão do computador ou sobrecarga.</p></div>
+    </div>
+    <div class="panel db-panel he-panel"><div class="db-section-head"><h2>Lives</h2><span class="muted">Transmissões das contas e canais livres</span><button id="heLives" class="ghost">Abrir Lives</button></div><div class="table-wrap he-table"><table class="tbl"><thead><tr><th>Canal</th><th>Conta</th><th>Estado</th><th>Última verificação</th><th>Avanço do vídeo</th><th>Nova tentativa</th></tr></thead><tbody id="heLiveRows"></tbody></table></div><p class="fine">Canal fora do ar, desligado ou na fila não é uma falha.</p></div>
+    <div class="panel db-panel he-panel"><div class="db-section-head"><h2>Histórico de ocorrências</h2><span class="muted">14 dias · até 400 ocorrências</span><select id="heHistoryFilter" aria-label="Filtrar histórico"><option value="">Todos</option><option value="critical">Falhas confirmadas</option><option value="warning">Sinais de atenção</option><option value="encerrado">Condições encerradas</option></select></div><div class="table-wrap he-table"><table class="tbl"><thead><tr><th>Horário</th><th>Origem</th><th>Ocorrência</th><th>Estado</th></tr></thead><tbody id="heHistory"></tbody></table></div><p class="fine">Encerrado indica que a condição deixou de ser observada; também pode significar que a conta ou live foi fechada.</p></div>
+    <div class="panel db-panel he-panel"><div class="db-section-head"><h2>Sensibilidade dos alertas</h2></div><div class="he-config"><label>Sem mensagens (min)<input id="heSilence" type="number" min="2" max="120" step="1"></label><label>Hunt sem avanço (min)<input id="heHunt" type="number" min="2" max="120" step="1"></label><label>XP sem mudança (min)<input id="heXp" type="number" min="2" max="120" step="1"></label></div><div class="rw-actions"><label class="rw-check"><input id="heNotify" type="checkbox"> Avisar no Deck e no Windows (se permitido em Ajustes)</label><button id="heSave" class="ghost">Salvar limites</button></div><p class="fine">A Central não reinicia contas, não muda a Hunt e não rearma recompensas. O watchdog e as lives mantêm as regras de recuperação já existentes.</p></div>
+  </section>
+
+  <section id="tab-recursos" class="tab">
+    <div class="db-head"><div><h1>Monitor de recursos</h1><p id="rwStatus" class="muted">Aguardando dados…</p></div><div class="db-tools"><button id="rwRefresh" class="ghost">Atualizar</button><button id="rwExport" class="ghost">Exportar JSON</button></div></div>
+    <div id="rwFeedback" class="fine" aria-live="polite"></div>
+    <div id="rwMetrics" class="db-metrics rw-metrics"></div>
+    <div class="db-section-head"><h2>Estoque por conta</h2><span class="muted">Última bolsa recebida</span></div><div id="rwAccounts" class="db-accounts"></div>
+    <div class="panel db-panel rw-panel"><div class="db-section-head"><h2>Ovos e incubadoras</h2><span class="muted">Tempos previstos pelo Deck</span></div><div id="rwEggs" class="rw-eggs"></div></div>
+    <div class="panel db-panel rw-panel"><div class="db-section-head"><h2>Inventário e consumo</h2><span id="rwCount" class="muted"></span></div>
+      <div class="rw-filters">
+        <label>Conta<select id="rwAccount"><option value="">Todas as contas</option><option value="1">Principal</option><option value="2">Alt 01</option><option value="3">Alt 02</option><option value="4">Alt 03</option></select></label>
+        <label>Categoria<select id="rwCategory"><option value="">Todas</option><option value="ball">Pokébolas</option><option value="heal">Cura e reviver</option><option value="berry">Frutas</option><option value="other">Demais itens</option></select></label>
+        <label>Status<select id="rwFilter"><option value="">Todos</option><option value="low">Em alerta</option><option value="critical">Crítico</option><option value="stale">Leitura antiga</option><option value="consumed">Reduções observadas</option></select></label>
+        <label>Buscar item<input id="rwSearch" type="search" placeholder="Nome ou ID"></label>
+      </div>
+      <div class="table-wrap rw-table"><table class="tbl"><thead><tr><th>Item</th><th>Conta</th><th>Estoque</th><th>Redução/h</th><th>Tempo estimado</th><th>Status</th></tr></thead><tbody id="rwItems"></tbody></table></div>
+      <div class="rw-page"><button id="rwPrev" class="ghost">Anterior</button><span id="rwPage" class="muted"></span><button id="rwNext" class="ghost">Próxima</button></div>
+      <p class="fine">Estimativa baseada nas reduções de estoque das últimas duas horas observadas, não no número de usos do item. Vendas e outras saídas também podem reduzir o estoque. Sem histórico recente suficiente, a estimativa fica indisponível.</p>
+    </div>
+    <div class="panel db-panel rw-panel"><div class="db-section-head"><h2>Limites de alerta</h2><span class="muted">Aplicados às quatro contas</span></div><div class="rw-config">
+      <label>Pokébolas (un.)<input id="rwBall" type="number" min="0" max="1000000" step="1"></label>
+      <label>Cura e reviver (un.)<input id="rwHeal" type="number" min="0" max="1000000" step="1"></label>
+      <label>Frutas (un.)<input id="rwBerry" type="number" min="0" max="1000000" step="1"></label>
+      <label>Demais itens em consumo (un.)<input id="rwOther" type="number" min="0" max="1000000" step="1"></label>
+      <label>Antecedência estimada (h)<input id="rwHours" type="number" min="0" max="48" step=".5"></label>
+    </div><div class="rw-actions"><label class="rw-check"><input id="rwNotify" type="checkbox"> Avisar no Deck e no Windows (se permitido nos ajustes)</label><button id="rwSave" class="ghost">Salvar limites</button></div><p class="fine">Zero desativa o limite correspondente. Os avisos de itens variados exigem redução observada; estoques nunca vistos ficam fora do monitor. Avisos são agrupados e não repetidos até o estoque sair do alerta.</p></div>
+  </section>
+
+  <section id="tab-financeiro" class="tab">
+    <div class="db-head"><div><h1>Financeiro</h1><p class="muted" id="fiStatus">Aguardando dados…</p></div><div class="db-tools fi-tools"><label>Conta<select id="fiAccount"><option value="">Todas as contas</option><option value="1">Principal</option><option value="2">Alt 01</option><option value="3">Alt 02</option><option value="4">Alt 03</option></select></label><label>Moeda<select id="fiCoin"><option value="money">Dinheiro ₽</option><option value="gems">Gemas</option><option value="diamonds">Diamantes</option></select></label><label>Período<select id="fiDays"><option value="1">Hoje</option><option value="7" selected>7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option></select></label><button id="fiRefresh" class="ghost">Atualizar</button><button id="fiExport" class="ghost">Exportar JSON</button></div></div>
+    <div class="fine" id="fiFeedback" aria-live="polite"></div>
+    <div id="fiMetrics" class="db-metrics fi-metrics"></div>
+    <div class="db-section-head"><h2>Contas</h2><span class="muted">Últimos saldos e variações no período</span></div>
+    <div id="fiAccounts" class="db-accounts"></div>
+    <div class="db-lower">
+      <div class="panel db-panel"><div class="db-section-head"><h2>Evolução do saldo</h2><span class="muted">Última leitura de cada dia</span></div><div id="fiLegend" class="db-legend"></div><div class="db-chart-wrap"><canvas id="fiChart" width="1000" height="290" role="img" aria-label="Evolução diária dos saldos"></canvas><p id="fiChartEmpty" class="empty" hidden>Sem histórico para a moeda selecionada.</p></div></div>
+      <div class="panel db-panel"><div class="db-section-head"><h2>Ranking de acúmulo</h2><span class="muted">Variação líquida</span></div><div id="fiRank" class="db-rank"></div><p class="fine">Compara primeira e última leitura do período. Não mede lucro de farm isoladamente.</p></div>
+    </div>
+    <div class="panel db-panel fi-panel"><div class="db-section-head"><h2>Desempenho diário</h2><span class="muted">Por conta</span></div><div class="table-wrap fi-daily"><table class="tbl"><thead><tr><th>Dia</th><th>Conta</th><th>Saldo final</th><th>Variação no dia</th><th>Aumentos</th><th>Reduções</th><th>Leituras</th></tr></thead><tbody id="fiDaily"></tbody></table></div><p class="fine">Variação diária entre a primeira e última leitura do dia. Aumentos e reduções somam diferenças observadas entre leituras consecutivas durante a conexão; não são um extrato completo.</p></div>
+    <div class="db-lower">
+      <div class="panel db-panel"><div class="db-section-head"><h2>Movimentações observadas</h2><span class="muted">Até 200 recentes</span></div><div class="table-wrap fi-scroll"><table class="tbl"><thead><tr><th>Horário</th><th>Conta</th><th>Variação</th><th>Saldo</th></tr></thead><tbody id="fiMoves"></tbody></table></div><p class="fine">Origem não identificada pela carteira. Diferenças podem reunir várias operações.</p></div>
+      <div class="panel db-panel"><div class="db-section-head"><h2>Mercado identificado</h2><span class="muted">Vendas e compras confirmadas</span></div><div id="fiMarketTotals" class="fi-market-totals"></div><div class="table-wrap fi-scroll"><table class="tbl"><thead><tr><th>Data</th><th>Conta / operação</th><th>Valor</th></tr></thead><tbody id="fiMarket"></tbody></table></div><p class="fine">Usa histórico de mercado recebido pelo jogo com identidade da conta confirmada. Não soma novamente esses valores aos saldos. Se o jogo não enviar o histórico, a origem fica desconhecida.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-colecao" class="tab">
+    <div class="db-head ci-header"><div><h1>Coleção inteligente</h1><p class="muted" id="ciStatus">Aguardando dados das contas…</p></div><div class="db-tools"><button id="ciRefresh" class="ghost">Atualizar</button><button id="ciExport" class="ghost">Exportar JSON</button></div></div>
+    <div id="ciMetrics" class="ci-metrics"></div>
+    <div class="ci-accounts" id="ciAccounts" aria-label="Cobertura das contas"></div>
+    <div class="panel ci-panel">
+      <div class="ci-filters">
+        <label>Buscar Pokémon<input id="ciSearch" placeholder="Nome ou número da Pokédex" type="search"></label>
+        <label>Conta<select id="ciAccount"><option value="">Todas as contas</option><option value="1">Principal</option><option value="2">Alt 01</option><option value="3">Alt 02</option><option value="4">Alt 03</option></select></label>
+        <label>Exibir<select id="ciKind"><option value="highlights">Destaques</option><option value="all">Todos</option><option value="shiny">Shinies</option><option value="perfect">IV 186</option><option value="high">IV 170+</option><option value="elite">IV útil 95%+</option><option value="best">Melhores entre iguais</option><option value="favorite">Favoritos</option><option value="unknown">Sem avaliação</option></select></label>
+        <label>Perfil<select id="ciRole"><option value="">Todos os perfis</option><option value="physical">Físico</option><option value="special">Especial</option><option value="mixed">Misto</option><option value="unknown">Indisponível</option></select></label>
+        <label>Ordenar por<select id="ciSort"><option value="score">IV útil</option><option value="total">IV total</option><option value="level">Nível</option><option value="name">Nome</option><option value="shiny">Shinies primeiro</option></select></label>
+        <label>Local<select id="ciLocation"><option value="">Time e caixa</option><option value="team">Time</option><option value="box">Caixa</option></select></label>
+      </div>
+      <div class="ci-list-head"><strong id="ciCount">0 Pokémon</strong><span class="fine" id="ciFeedback" aria-live="polite"></span></div>
+      <div class="table-wrap ci-table-wrap"><table class="tbl ci-table"><thead><tr><th>Pokémon / conta</th><th>Perfil</th><th>IV total</th><th>IVs individuais <span class="ci-th-note">HP · ATQ · DEF · ATE · DFE · VEL</span></th><th>IV útil</th><th>Destaques</th></tr></thead><tbody id="ciRows"></tbody></table></div>
+      <div id="ciEmpty" class="empty" hidden>Nenhum Pokémon correspondente aos filtros.</div>
+      <div class="ci-pagination"><button id="ciPrev" class="ghost">Anterior</button><span id="ciPage" class="muted"></span><button id="ciNext" class="ghost">Próxima</button></div>
+    </div>
+    <details class="panel ci-explain"><summary>Como o Deck avalia os Pokémon?</summary><p>O IV total é a soma dos seis IVs (até 186). O perfil é determinado pelos ataques base do catálogo do jogo: físico ou especial quando a diferença em relação ao menor é de pelo menos 15%; caso contrário, misto. O IV útil é uma nota heurística de 0 a 100%: dá mais peso ao ataque relevante e à velocidade, sem penalizar o ataque que não faz parte do perfil. Não mede DPS, preço, raridade ou força absoluta. Shiny, nível e natureza são exibidos separadamente. Formas sem atributos validados e IVs incompletos não recebem nota. A comparação entre iguais considera espécie, forma e shiny; empates aparecem juntos. Os dados podem ser anteriores à última conexão.</p></details>
+  </section>
+
+  <section id="tab-dados" class="tab">
+    <div class="toolbar deck-toolbar"><div><h1>Central de dados</h1><p class="muted">Informações observadas no jogo · leitura local</p></div><button id="dcExport" class="ghost">Exportar mapa JSON</button></div>
+    <div class="dc-metrics" id="dcMetrics"></div>
+    <div class="panel dc-panel"><div class="dc-heading"><h2>Contas e fontes disponíveis</h2><span id="dcCollector" class="dc-pill"></span></div><div class="dc-accounts" id="dcAccounts"></div></div>
+    <div class="dc-grid">
+      <div class="panel dc-panel"><div class="dc-heading"><h2>Mapa de mensagens</h2><button id="dcCapture" class="ghost">Pausar mapeamento</button></div>
+       <p class="muted">Tipos, contagens e estrutura dos campos recebidos. Nenhum valor bruto, senha ou token do jogo é armazenado pelo mapeamento.</p>
+       <div class="dc-filters"><input id="dcSearch" placeholder="Buscar tipo de mensagem"><select id="dcAccount"><option value="">Todas as contas</option><option value="1">Conta 1</option><option value="2">Conta 2</option><option value="3">Conta 3</option><option value="4">Conta 4</option></select><button id="dcClear" class="ghost">Limpar mapa</button></div>
+       <div class="dc-message-list" id="dcMessages"></div>
+       <h3 id="dcSampleTitle">Estrutura de mensagem</h3><pre id="dcSample" class="dc-code">Selecione um tipo para visualizar.</pre>
+      </div>
+      <div class="panel dc-panel"><div class="dc-heading"><h2>Data API v1</h2><span id="dcApiStatus" class="dc-pill"></span></div>
+       <p class="muted">Acesso autenticado, apenas leitura via localhost. Ative quando precisar conectar uma ferramenta local. O token muda ao reiniciar a API.</p>
+       <div class="dc-url" id="dcUrl">API desativada</div>
+       <div class="dc-filters"><button id="dcApi" class="cta">Ativar API</button><button id="dcCopyUrl" class="ghost">Copiar URL</button><button id="dcCopyKey" class="ghost">Copiar token</button></div>
+       <p id="dcFeedback" class="muted" aria-live="polite"></p>
+       <h3>Endpoints GET</h3><div class="dc-endpoints" id="dcEndpoints"></div>
+       <p class="muted">Use o cabeçalho Authorization: Bearer TOKEN. O parâmetro account=1 a 4 filtra os dados por conta. Valores desconhecidos são retornados como null.</p>
+       <pre class="dc-code" id="dcExample">Ative a API para ver a URL.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-lives" class="tab">
+    <div class="toolbar deck-toolbar"><div><h1>Central de lives</h1><p class="muted">Twitch e Kick · sessões independentes por conta</p></div><button id="deckLiveStart" class="cta">Iniciar fila</button></div>
+    <div class="deck-live-grid">
+      <div class="panel deck-config"><h2>Canais e prioridade</h2>
+        <div class="deck-form"><label>Conta<select id="deckLiveSlot"><option value="free">Sem conta de jogo</option><option value="0">Conta 1</option><option value="1">Conta 2</option><option value="2">Conta 3</option><option value="3">Conta 4</option></select></label>
+        <label>Plataforma<select id="deckLivePlatform"><option value="twitch">Twitch</option><option value="kick">Kick</option></select></label>
+        <label>Canal ou link<input id="deckLiveChannel" placeholder="Nome do canal" maxlength="150"></label><button class="cta" id="deckLiveAdd">Adicionar canal</button><button class="ghost" id="deckLiveLogin">Conectar conta</button></div>
+        <div class="deck-options"><label>Lives por plataforma/conta<select id="deckLiveLimit"><option>1</option><option>2</option><option>3</option></select></label><label>Checar offline (min)<select id="deckLiveCheck"><option>1</option><option>2</option><option>5</option><option>10</option><option>15</option><option>30</option></select></label></div>
+        <label class="check"><input type="checkbox" id="deckBonusTw"> Coletar bônus gratuitos Twitch</label><label class="check"><input type="checkbox" id="deckBonusKick"> Coletar bônus gratuitos Kick (experimental)</label>
+        <div id="deckLiveList" class="deck-list"></div>
+      </div>
+      <div class="deck-live-content"><div class="panel deck-player-wrap"><div id="deckLiveTitle" class="deck-player-title">Selecione um canal</div><div id="deckLivePlayer" class="deck-player"><span>O vídeo aparecerá aqui quando a fila estiver ativa.</span></div></div>
+      <div class="panel deck-rule"><h2>Recompensas Twitch</h2><p id="deckRewardStatus" class="muted">Selecione um canal Twitch.</p><div class="deck-options"><label>Nome exato<input id="deckRewardName" maxlength="100" placeholder="Nome na loja"></label><label>Custo em pontos<input type="number" id="deckRewardCost" min="1" max="10000000" step="1" value="1000"></label><label>Limite na sessão<input type="number" id="deckRewardLimit" min="1" max="20" step="1" value="1"></label><label>Intervalo (min)<input type="number" id="deckRewardInterval" min="5" max="1440" step="1" value="60"></label></div><div class="row"><button id="deckRewardArm" class="cta">Autorizar regra</button><button id="deckRewardOff" class="ghost">Desarmar</button></div><p class="fine">Experimental. O resgate só ocorre em segundo plano, com nome e custo identificados. Uma confirmação incerta interrompe a regra. Não envolve dinheiro.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-extensoes" class="tab">
+    <div class="toolbar deck-toolbar"><div><h1>Extensões locais</h1><p class="muted">Gerencie extensões por conta, com a API de entrada v1.</p></div></div>
+    <div class="panel deck-ext-head"><label>Conta<select id="deckExtSlot"><option value="0">Conta 1</option><option value="1">Conta 2</option><option value="2">Conta 3</option><option value="3">Conta 4</option></select></label><button id="deckExtInstall" class="cta">+ Instalar pasta</button><button id="deckExtRefresh" class="ghost">Atualizar lista</button><button id="deckExtReload" class="ghost">Recarregar conta</button></div>
+    <p class="fine deck-note">Extraia a extensão e selecione a pasta que contém o manifest.json. Extensões com idledeck-input.json e permissão debugger pedem autorização específica para mouse e teclado. Compatibilidade Chromium/Electron experimental.</p>
+    <div id="deckExtList" class="deck-ext-list"></div>
+  </section>
+
+  <!-- PAINEL DE OUTRO JOGO -->
+  <section id="tab-jogo" class="tab">
+    <div class="p-new" id="pNew">
+      <div class="panel form">
+        <h1>Criar painel para outro jogo</h1>
+        <p class="muted">Coloque o jogo de navegador que você quiser. Ele ganha um painel com 4 contas, igual ao do pokeAFK, e fica no menu, embaixo de Ajustes.</p>
+        <label>Nome do jogo<input id="pName" maxlength="30" placeholder="ex.: Meu Idle"></label>
+        <label>Endereço do jogo<input id="pUrl" maxlength="300" placeholder="https://"></label>
+        <p id="pErr" class="lic-err" hidden></p>
+        <button class="cta" id="pCreate">Criar com 4 contas</button>
+        <p class="fine">Cada conta tem o próprio login, feito no site do jogo: o PokeAfk Deck não vê nem guarda senhas. Confira se as regras do jogo permitem mais de uma conta.</p>
+      </div>
+    </div>
+    <div class="grid4" id="pGrid" hidden></div>
+  </section>
+
+  <!-- HUNTS -->
+  <section id="tab-hunts" class="tab">
+    <div class="toolbar"><h1>Hunts</h1><div class="seg" id="hMode"><button data-v="rank" class="on">Melhores para mim</button><button data-v="rota">Simular uma rota</button></div><div class="seg acc-seg" data-target="hunts"></div></div>
+    <div class="cols" id="rotaBox" hidden>
+      <div class="panel form">
+        <h2>1. Seu Pokémon</h2>
+        <div class="row"><label class="grow">Quem vai farmar<select id="rMon"></select></label></div>
+        <h2>2. Rota</h2>
+        <div class="row"><label class="grow">Região<select id="rReg"></select></label></div>
+        <div class="row"><label class="grow">Buscar<input id="rFind" placeholder="Nome da rota ou do Pokémon selvagem" spellcheck="false"></label></div>
+        <div class="pf-list rt-list" id="rList"></div>
+      </div>
+      <div class="results"><div id="rOut" class="results"></div><div class="panel" id="rMine"></div></div>
+    </div>
+    <div class="cols" id="huntCols">
+      <div class="panel form" id="huntForm">
+        <h2>Seu Pokémon</h2>
+        <div class="row"><label class="grow">Origem<select id="hSource"></select></label></div>
+        <div class="row" style="align-items:center"><span class="fine grow" id="hTeamStatus"></span><button class="ghost sm" id="hTeamSync">Ressincronizar</button></div>
+        <div id="hMonFields"></div>
+        <h2>Treinador</h2>
+        <div class="row">
+          <label>Nível<input id="hTlv" type="number" min="1" max="2000"></label>
+          <label>% do nível<input id="hTpct" type="number" min="0" max="99.9" step="0.1"></label>
+          <label>Meta<input id="hGoal" type="number" min="2" max="2001"></label>
+        </div>
+        <div class="row"><label class="grow">Regiões liberadas</label></div>
+        <div class="chips" id="hRegions"></div>
+        <div class="row" id="hBadges"></div>
+        <p class="fine" id="hFromGame"></p>
+        <div class="row">
+          <label>Bônus de XP ×<input id="hBoost" type="number" min="0.5" max="60" step="0.01"></label>
+          <label class="grow">Risco aceito<select id="hRisk"><option value="seguro">Seguro (dano até 25%)</option><option value="moderado">Moderado (até 50%)</option><option value="alto">Alto (até 85%)</option></select></label>
+        </div>
+        <div class="row"><label class="grow">Ordenar por<select id="hMetric"><option value="trainer">XP do treinador</option><option value="mon">XP do Pokémon</option></select></label></div>
+        <p class="fine" id="hBoostTip"></p>
+        <button class="cta" id="hRun">Recalcular agora</button>
+        <button class="ghost" id="hAll" style="width:100%;margin-top:8px">Comparar todos os meus Pokémon</button>
+        <p class="fine">O ranking se refaz sozinho quando o Pokémon, o nível ou os golpes mudam. A conta usa as fórmulas do próprio jogo e o ritmo medido em caças de verdade. "Dano" é quanto de vida o Pokémon perde por abate, antes das poções. "Folga" é quantos níveis ele está acima do selvagem mais forte: o jogo pede 20 quando eles vêm em bando.</p>
+      </div>
+      <div class="results">
+        <div class="now" id="hNow" hidden></div>
+        <div class="hero" id="hHero"><div class="hero-empty">O ranking aparece aqui sozinho.</div></div>
+        <div class="hh-tops" id="hTops"></div>
+        <div class="panel"><div class="table-wrap"><table class="tbl" id="hTable"></table></div><p class="fine" id="hWhen"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section id="tab-calc" class="tab">
+    <div class="toolbar"><h1>Calculadora</h1><div class="seg" id="cView"><button data-v="meu" class="on">Meu Pokémon</button><button data-v="todos">Todos os Pokémon</button><button data-v="duelo">Comparar A × B</button></div><button class="ghost" id="cSwap" hidden>⇄ Trocar A e B</button></div>
+    <div id="cMeu" class="panel form pf-meu"></div>
+    <div id="cPerfeito" class="cols pf"><div class="panel form" id="pfForm"></div><div class="pf-main"><div class="panel" id="pfOut"></div><div class="pf-best" id="pfBest"></div><div class="panel" id="pfMore"></div></div></div>
+    <div id="cDuelo" hidden>
+    <div class="duel">
+      <div class="panel build form" id="buildA"></div>
+      <div class="vs">VS</div>
+      <div class="panel build form" id="buildB"></div>
+    </div>
+    <div class="panel" id="cResult"><p class="muted">Preencha os dois Pokémon. Os atributos usam a mesma fórmula do jogo (IV, natureza, shiny e nível).</p></div>
+    </div>
+  </section>
+
+  <!-- METAS XP -->
+  <section id="tab-levels" class="tab">
+    <div class="db-head"><div><h1>Metas de nível</h1><p class="muted">XP restante e previsão de evolução</p></div><div class="seg" id="lgModes"><button data-mode="auto" class="on">Automático</button><button data-mode="manual">Manual</button></div></div>
+    <div class="lg-layout">
+      <div class="panel db-panel lg-form">
+        <h2>Configurar meta</h2>
+        <label class="nt-field">Conta<select id="lgAccount"></select></label>
+        <div id="lgAutoInfo" class="lg-info"></div>
+        <div id="lgManual" hidden>
+          <label class="nt-field">Calcular para<select id="lgKind"><option value="trainer">Treinador</option><option value="pokemon">Pokémon (Nv. 226+)</option></select></label>
+          <label class="nt-field" id="lgTrainerWrap" hidden>Nível do treinador<input id="lgTrainer" type="number" min="226" step="1"></label>
+          <label class="nt-field">Nível atual<input id="lgCurrent" type="number" min="1" max="1001" step="1" placeholder="Ex.: 232"></label>
+          <label class="nt-field">Como informar o XP<select id="lgProgressMode"><option value="percent">Progresso do nível (%)</option><option value="within">XP ganho neste nível</option><option value="total">XP total acumulado</option></select></label>
+          <label class="nt-field"><span id="lgProgressLabel">Progresso (%)</span><input id="lgProgress" type="number" min="0" step="any" placeholder="Ex.: 49,4"></label>
+          <button id="lgCopy" class="ghost" type="button">Usar dados da conta</button>
+        </div>
+        <label class="nt-field">Nível desejado<input id="lgTarget" type="number" min="1" max="1001" step="1"></label>
+        <label class="nt-field" id="lgRateSourceWrap">Ritmo de XP<select id="lgRateSource"><option value="hunt">Automático — última Hunt medida</option><option value="manual">Informar manualmente</option></select></label>
+        <div id="lgRateFields" hidden><label class="nt-field">XP ganho<input id="lgRate" type="number" min="0" step="any" placeholder="Ex.: 6500000"></label><label class="nt-field">Unidade<select id="lgRateUnit"><option value="hour">XP por hora</option><option value="day">XP por dia de farm</option></select></label></div>
+        <label class="nt-field">Horas de farm por dia<input id="lgHours" type="number" min="0.1" max="24" step="any" value="24"></label>
+        <p class="fine" id="lgHint"></p>
+      </div>
+      <div class="lg-results">
+        <div class="hero lg-hero"><div class="lg-eyebrow" id="lgHeading">Selecione uma meta</div><strong id="lgRemaining">—</strong><span>XP restante até o nível desejado</span><div class="lg-progress"><i id="lgBar"></i></div><div class="lg-progress-label" id="lgLevelProgress">—</div></div>
+        <div class="lg-metrics db-metrics">
+          <div class="db-metric"><span>Tempo de farm</span><strong id="lgTime">—</strong><small>Horas efetivas de caça</small></div>
+          <div class="db-metric"><span>Dias estimados</span><strong id="lgDays">—</strong><small id="lgDayNote">Com o ritmo informado</small></div>
+          <div class="db-metric"><span>XP/h</span><strong id="lgHourly">—</strong><small id="lgRateNote">Sem leitura</small></div>
+          <div class="db-metric"><span>XP para próximo nível</span><strong id="lgNext">—</strong><small>Descontando XP já ganho</small></div>
+        </div>
+        <div class="panel db-panel"><h2>Marcos até a meta</h2><p class="fine" id="lgTotal"></p><div class="table-wrap"><table class="tbl lg-table"><thead><tr><th>Nível</th><th>XP restante</th><th>Dias estimados</th></tr></thead><tbody id="lgPoints"></tbody></table></div><p class="fine" id="lgFeedback" role="status"></p></div>
+        <p class="fine">As previsões de tempo supõem o mesmo rendimento de XP. A curva local do treinador cobre Nv. 1–1001; o jogo não possui esse teto. Para Pokémon, a regra de XP igual ao treinador é aplicada somente a partir de Nv. 226, até Nv. 1000, e pressupõe limite liberado. Nenhum bônus é multiplicado novamente sobre o XP/h observado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FARM XP -->
+  <section id="tab-farm" class="tab">
+    <div class="toolbar"><h1>Análise de farm XP/h</h1><div class="seg acc-seg" data-target="farm"></div></div>
+    <div class="cols">
+      <div class="panel form">
+        <h2>Registrar sessão</h2>
+        <details class="import"><summary>Importar do Analisador do jogo (H → COPIAR)</summary>
+          <textarea id="fPaste" placeholder="Cole aqui o texto copiado do Analisador"></textarea>
+          <button class="ghost" id="fParse">Preencher campos</button><p class="fine" id="fParsed"></p>
+        </details>
+        <div class="row"><label class="grow">Caçada<input id="fHunt" list="huntList" placeholder="ex.: Magcargo · Burned Tower"></label></div>
+        <div class="row"><label class="grow">Pokémon / build<input id="fMon" placeholder="ex.: Blastoise 133 Surf"></label></div>
+        <div class="row">
+          <label>Minutos caçando<input id="fMin" type="number" min="0" step="any"></label>
+          <label>Minutos parado<input id="fDown" type="number" min="0" step="any" placeholder="cura, volta, desmaio"></label>
+        </div>
+        <div class="row">
+          <label>XP do treinador<input id="fTx" type="number" min="0"></label>
+          <label>XP do Pokémon<input id="fMx" type="number" min="0"></label>
+        </div>
+        <div class="row">
+          <label>Abates<input id="fKills" type="number" min="0"></label>
+          <label>Desmaios<input id="fDeaths" type="number" min="0"></label>
+        </div>
+        <button class="cta" id="fSave">+ Salvar sessão</button>
+        <p class="fine">O tempo parado (cura, desmaio, volta à caça) entra na conta, para mostrar o XP por hora de verdade.</p>
+      </div>
+      <div class="results">
+        <div class="panel" id="fRank"></div>
+        <div class="panel" id="fModel"></div>
+      </div>
+    </div>
+    <datalist id="huntList"></datalist>
+  </section>
+
+  <!-- EVENTOS -->
+  <section id="tab-eventos" class="tab">
+    <div class="toolbar"><h1>Raids e eventos</h1></div>
+    <div class="cols ev-cols"><div class="panel"><div class="barra red">O que vem por aí<small>horário deste PC</small></div><div id="evFull"></div></div>
+    <div class="panel"><div class="barra teal">Como avisar</div><label class="evs"><span>Aviso no Windows</span><span class="switch"><input type="checkbox" data-evs="evNotify"><span></span></span></label>
+      <label class="evs"><span>Som</span><span class="switch"><input type="checkbox" data-evs="evSound"><span></span></span></label>
+      <label class="evs"><span>Só raids que posso entrar</span><span class="switch"><input type="checkbox" data-evs="evOnly"><span></span></span></label>
+      <p class="fine">Invasão Lendária, Guerra de guildas e Copas têm horário fixo no jogo: o PokeAfk Deck avisa mesmo com as contas fechadas. Raid da guilda, invasão extra e bônus mundial só aparecem com uma conta aberta. O sino de cada linha liga e desliga aquele aviso. O PokeAfk Deck só avisa: quem entra na raid é você.</p></div></div>
+  </section>
+
+  <!-- BOLSA -->
+  <section id="tab-bolsa" class="tab">
+    <div class="toolbar"><h1>Bolsa das contas</h1><span class="muted">O que cada conta tem, sem precisar abrir uma por uma.</span>
+      <label class="check" style="margin:0 0 0 auto"><input type="checkbox" id="bagAll"> Mostrar todos os itens</label></div>
+    <div class="ball-pick" id="ballPick"></div>
+    <div class="bag-cards" id="bagCards"></div>
+    <div class="panel"><div class="table-wrap bag-wrap"><table class="tbl bag-tbl" id="bagTbl"></table></div><p class="muted bag-note" id="bagNote"></p></div>
+  </section>
+
+  <!-- RADAR -->
+  <section id="tab-radar" class="tab">
+    <div class="toolbar"><h1>Mercado RMT</h1><div class="seg" id="rView"><button data-v="rmt" class="on">Anúncios</button><button data-v="alertas">Alertas do radar</button><button data-v="intel">Inteligência</button></div><button class="ghost" id="rTest" hidden>Testar alerta</button></div>
+    <div id="rmtBox">
+      <div class="panel rmt-f">
+        <div class="seg" id="mKind"><button data-v="mon">Pokémon</button><button data-v="item">Itens</button></div>
+        <input id="mQ" type="search" placeholder="Buscar nome ou vendedor">
+        <div class="seg" id="mCur"><button data-v="all">₽ e gemas</button><button data-v="money">Só ₽</button><button data-v="gems">Só gemas</button></div>
+        <button class="chip mon-only" id="mShiny">✦ Só shiny</button>
+        <label>Até ₽<input id="mPrice" type="number" min="0" placeholder="sem limite"></label>
+        <label>Até gemas<input id="mGems" type="number" min="0" placeholder="sem limite"></label>
+        <label class="mon-only">IV mín.<input id="mIv" type="number" min="0" max="186" placeholder="0 a 186"></label>
+        <label class="mon-only">Nível mín.<input id="mLv" type="number" min="0" placeholder="todos"></label>
+        <label>Ordenar<select id="mSort"><option value="new">Mais recentes</option><option value="price">Menor preço (₽)</option><option value="gems">Menor preço (gemas)</option><option value="iv">Maior IV</option><option value="lv">Maior nível</option></select></label>
+        <button class="ghost sm" id="mClear">Limpar filtros</button>
+      </div>
+      <div class="panel"><div class="ph"><h2 id="mCount">Anúncios</h2><span class="muted" id="mSeen"></span></div><div class="table-wrap rmt-wrap"><table class="tbl rmt-tbl" id="mTbl"></table></div>
+        <p class="fine">Aparecem aqui os anúncios das páginas do RMT que você abriu no jogo, em qualquer conta, nos últimos 30 minutos. Algum pode já ter sido vendido. A compra é sempre sua, no jogo.</p></div>
+    </div>
+    <div class="cols" id="radarBox" hidden>
+      <div class="panel form">
+        <div class="radar-anim" aria-hidden="true"><i></i><b></b></div>
+        <h2>Novo alerta</h2>
+        <div class="row"><label class="grow">Pokémon<input id="rSpecies" list="speciesList" placeholder="ex.: Tyranitar"></label></div>
+        <div class="row">
+          <label>Preço máx. ₽<input id="rPrice" type="number" min="0" placeholder="sem limite"></label>
+          <label>Gemas máx.<input id="rGems" type="number" min="0" placeholder="sem limite"></label>
+        </div>
+        <div class="row">
+          <label>IV mín. (de 186)<input id="rIv" type="number" min="0" max="186"></label>
+          <label>Nível mín.<input id="rLv" type="number" min="0"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="rShiny" checked> Só shiny</label>
+        <button class="cta" id="rAdd">+ Adicionar alerta</button>
+        <p class="fine">Deixe o Mercado aberto numa conta: o radar avisa com som quando aparecer o que você quer. A compra é sempre sua, no jogo.</p>
+      </div>
+      <div class="results">
+        <div class="panel"><h2>Alertas ativos</h2><div id="rRules"></div></div>
+        <div class="panel"><div class="ph"><h2>Achados</h2><span class="muted" id="rSeen">Nenhum anúncio lido ainda.</span></div><div id="rFeed" class="feed"></div></div>
+      </div>
+    </div>
+    <div id="intelBox" hidden>
+      <div class="mi-top"><div><h2>Inteligência de mercado</h2><p class="muted">Histórico local de preços anunciados · observações das quatro contas</p></div><button id="miExport" class="ghost">Exportar histórico JSON</button></div>
+      <div id="miMetrics" class="dc-metrics"></div>
+      <div class="panel mi-panel">
+        <div class="mi-heading"><h2>Busca e critérios</h2><button id="miReset" class="ghost sm">Limpar filtros</button></div>
+        <div class="mi-filters">
+          <label>Tipo<select id="miKind"><option value="mon">Pokémon</option><option value="item">Itens</option></select></label>
+          <label>Espécie ou item<input id="miSearch" list="miCatalog" placeholder="Todos ou nome / número"></label><datalist id="miCatalog"></datalist>
+          <label>Moeda<select id="miCurrency"><option value="price">₽ Dinheiro</option><option value="gems">Gemas</option></select></label>
+          <label>Período<select id="miDays"><option value="7">7 dias</option><option value="14" selected>14 dias</option><option value="30">30 dias</option></select></label>
+          <label>Desconto mín. (%)<input id="miDiscount" type="number" min="5" max="95" value="30"></label>
+          <label>Preço máximo<input id="miMaxPrice" type="number" min="0" placeholder="Sem limite"></label>
+          <label class="mi-mon">Shiny<select id="miShiny"><option value="any">Todos</option><option value="yes">Somente shiny</option><option value="no">Normais</option></select></label>
+          <label class="mi-mon">Perfil de IV<select id="miProfile"><option value="any">Personalizado / todos</option><option value="physical">Ataque físico + velocidade</option><option value="special">Ataque especial + velocidade</option><option value="defense">Defensivo</option><option value="perfect">Perfeito (186)</option></select></label>
+          <label class="mi-mon">IV total mín.<input id="miMinIv" type="number" min="0" max="186" placeholder="0–186"></label>
+          <label class="mi-mon">Nível mín.<input id="miMinLv" type="number" min="0" placeholder="Todos"></label>
+        </div>
+        <div class="mi-mon mi-ivs" id="miIvs"></div>
+        <div class="mi-action"><button id="miApply" class="cta">Aplicar filtros</button><button id="miAlert" class="ghost">Ativar alertas com estes filtros</button><span id="miAlertStatus" class="muted"></span></div>
+        <p id="miFeedback" aria-live="polite" class="fine"></p>
+      </div>
+      <div class="panel mi-panel">
+        <div class="mi-heading"><h2>Oportunidades e anúncios observados</h2><label class="check"><input id="miOnly" type="checkbox"> Só oportunidades</label></div>
+        <p class="fine">Referência = mediana de pelo menos 5 anúncios distintos comparáveis, sem o próprio anúncio (até 1.000 ofertas recentes por variante). Pokémon: mesma espécie, forma e shiny; nível próximo (até 20% ou 5 níveis), IV total até 12 pontos de diferença. Natureza e golpes não são precificados. Não são vendas confirmadas.</p>
+        <div class="table-wrap mi-table-wrap"><table class="tbl mi-table"><thead><tr><th>Pokémon / item</th><th>Nível · IVs</th><th>Preço</th><th>Mediana</th><th>Diferença</th><th>Amostras</th><th>Visto em</th></tr></thead><tbody id="miRows"></tbody></table></div>
+        <p id="miRowNote" class="fine"></p>
+      </div>
+      <div class="panel mi-panel">
+        <div class="mi-heading"><h2>Histórico diário</h2><select id="miVariant" hidden aria-label="Variante"></select></div>
+        <p id="miHistoryNote" class="muted">Selecione uma espécie ou item e aplique os filtros para consultar a série.</p>
+        <div id="miHistoryStats" class="mi-history-stats"></div><div id="miHistory" class="mi-history"></div>
+        <p class="fine">Datas em UTC. Cada anúncio é contado uma vez por dia; no resumo, uma vez no período. A série diária reúne níveis e IVs que atendem aos filtros (não é uma série de vendas).</p>
+      </div>
+    </div>
+    <datalist id="speciesList"></datalist>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section id="tab-hist" class="tab">
+    <div class="toolbar"><h1>Histórico por conta</h1><div class="seg acc-seg" data-target="hist"></div></div>
+    <div class="panel"><div class="ph"><h2>Capturas e shinies</h2>
+      <div class="row" style="gap:8px;align-items:center"><div class="seg" id="cKind"><button data-v="all" class="on">Tudo</button><button data-v="shiny">Shinies</button><button data-v="catch">Capturas</button><button data-v="escape">Fugas</button></div>
+      <div class="seg" id="cPeriod"><button data-v="1">Hoje</button><button data-v="7" class="on">7 dias</button><button data-v="0">Tudo</button></div>
+      <button class="ghost sm" id="cExport">Exportar CSV</button></div></div>
+      <div class="kpis c-kpis" id="cStats"></div>
+      <div class="table-wrap c-wrap"><table class="tbl" id="cTable"></table></div>
+    </div>
+    <div class="panel"><div class="ph"><h2>XP do treinador ao longo do tempo</h2><span class="muted" id="xpInfo"></span></div><div id="xpChart" class="chart"></div></div>
+    <div class="cols even">
+      <div class="panel"><h2>Sessões</h2><div id="hSessions"></div></div>
+      <div class="panel"><div class="ph"><h2>Eventos</h2><button class="ghost sm" id="feedClear">Limpar</button></div><div id="hFeed" class="feed"></div></div>
+    </div>
+  </section>
+
+  <!-- GUIA -->
+  <section id="tab-guia" class="tab">
+    <div class="toolbar"><h1>Guia do treinador</h1><span class="muted">Dicas tiradas da Poképédia oficial e das contas do jogo</span></div>
+    <div class="guia"><nav id="gNav" class="g-nav"></nav><div id="gBody" class="g-body"></div></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section id="tab-ajustes" class="tab">
+    <div class="toolbar"><h1>Ajustes</h1><div class="seg" id="sView"><button data-v="geral" class="on">Geral</button><button data-v="perf">Desempenho</button><button data-v="upd">Atualizações</button></div></div>
+    <div id="sPerf" hidden>
+      <div class="panel perf-panel">
+        <div class="perf-heading"><div><h2>Perfil de desempenho</h2><p class="muted">Mantém as sessões, Hunts, extensões e lives funcionando. Não limita temporizadores do jogo.</p></div><span id="perfActive" class="db-status">Carregando</span></div>
+        <div class="perf-profiles" role="group" aria-label="Perfil de desempenho">
+          <button type="button" class="perf-profile" data-perf-mode="maximum"><strong>Desempenho máximo</strong><span>Atualizações rápidas e renderização original.</span><small>Prioriza responsividade</small></button>
+          <button type="button" class="perf-profile" data-perf-mode="balanced"><strong>Equilibrado</strong><span>Menos atualizações do Deck, sem limitar o jogo.</span><small>Uso diário</small></button>
+          <button type="button" class="perf-profile" data-perf-mode="economy"><strong>Econômico</strong><span>Reduz consultas e atualizações da interface.</span><small>Uso prolongado</small></button>
+        </div>
+        <label class="check perf-check"><input type="checkbox" id="perfAuto"> Ativar perfil econômico ao minimizar ou ocultar na bandeja</label>
+        <label class="check perf-check"><input type="checkbox" id="perfHide"> Ocultar renderização das contas fora da tela (experimental)</label>
+        <p class="fine">A opção experimental não fecha a conta nem altera o tamanho da página. Se um bot depender da renderização, marque a conta abaixo para preservá-la. Não há limite fixo de FPS.</p>
+        <div id="perfProtect" class="perf-protect"></div>
+        <div class="perf-heading"><button type="button" id="perfSave" class="ghost">Salvar preferências</button><span id="perfFeedback" class="fine" aria-live="polite"></span></div>
+      </div>
+      <div class="panel perf-panel">
+        <div class="perf-heading"><div><h2>Monitor de recursos</h2><p id="perfSample" class="muted">Aguardando amostra...</p></div><button type="button" class="ghost" id="perfRefresh">Atualizar</button></div>
+        <div id="perfMetrics" class="perf-metrics"></div>
+        <h3>Contas do pokeAFK</h3><div class="perf-account-table"><table class="tbl"><thead><tr><th>Conta</th><th>Estado</th><th>CPU do processo</th><th>RAM do processo</th><th>Renderização</th></tr></thead><tbody id="perfAccounts"></tbody></table></div>
+        <p class="fine">A RAM soma a memória residente dos processos (pode incluir páginas compartilhadas). Por conta, o valor é do processo principal da página, não inclui todos os workers/extensões. Processos compartilhados são sinalizados. A GPU mostra dados do processo gráfico, não o percentual de uso físico nem VRAM.</p>
+        <details><summary>Processos do Deck</summary><div class="perf-account-table"><table class="tbl"><thead><tr><th>Processo</th><th>PID</th><th>CPU</th><th>RAM</th></tr></thead><tbody id="perfProcesses"></tbody></table></div></details>
+        <p class="fine">Para reduzir ainda mais o uso de vídeo, selecione qualidade menor no player de cada live. O Deck não altera a transmissão nem as recompensas automaticamente.</p>
+      </div>
+    </div>
+    <div id="sUpd" hidden>
+      <div class="panel"><h2>Sua versão</h2><div id="updBox" class="upd-box"></div></div>
+      <div class="panel"><h2>O que entrou em cada versão</h2><div id="updLog"></div></div>
+    </div>
+    <div class="cols even" id="sGeral">
+      <div class="panel form">
+        <h2>Funcionamento</h2>
+        <label class="check"><input type="checkbox" id="sWatch"> Reconectar somente em falhas reais do jogo (não ao trocar de aba)</label>
+        <label class="check"><input type="checkbox" id="sTray"> Manter o app na bandeja ao fechar a janela</label>
+        <button class="ghost sm" id="sHideTray">Ocultar agora na bandeja</button>
+        <label class="check"><input type="checkbox" id="sNotify"> Notificações do Windows</label>
+        <label class="check"><input type="checkbox" id="sSound"> Som nos alertas</label>
+        <div class="row"><label>Segundos perdidos por desmaio<input id="sDeath" type="number" min="0" max="600"></label></div>
+        <h2>Contas do pokeAFK</h2>
+        <div id="sAccounts"></div>
+        <h2>Meus jogos</h2>
+        <div id="sGames"></div>
+      </div>
+      <div class="panel">
+        <h2>PokeAfk Deck</h2>
+        <div id="communityBox" class="upd-box"><div class="v">Gratuito para todos</div><p class="muted">Sem ativação, assinatura ou prazo de teste. Licenças e avisos de terceiros acompanham a distribuição. Os recursos do jogo seguem as regras do pokeAFK.</p></div>
+        <h2>Motor de cálculo</h2>
+        <p id="sEngine" class="muted"></p>
+        <button class="ghost" id="sEngineRetry">Recarregar motor</button>
+        <h2>Segurança</h2>
+        <ul class="list">
+          <li>Cada conta tem a própria sessão isolada; o login é feito na página oficial do jogo. O PokeAfk Deck não vê nem guarda senhas.</li>
+          <li>O radar lê as mensagens recebidas; as compras são manuais. A sincronização opcional espelha ações do usuário entre contas.</li>
+          <li>Regras do jogo: até 4 contas por pessoa e 4 online por rede; não passe ₽, gemas, Pokémon ou itens entre as suas contas.</li>
+        </ul>
+        <h2>Sobre</h2>
+        <p class="muted">PokeAfk Deck · Desenvolvido por <b>Matz</b>.</p>
+        <div class="row"><button class="ghost" data-ext="https://pokeafk.io/termos">Termos do jogo</button><button class="ghost" data-ext="https://pokeafk.io/pokepedia/guia/analisador">Guia do Analisador</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="notice" class="notice" role="status" hidden></div>
+<div class="upd-screen" id="updScreen" hidden><div><b></b><p>O PokeAfk Deck vai fechar, instalar e abrir sozinho. Leva cerca de 30 segundos.</p><div class="updbar run"><i></i></div></div></div>
+<script src="../lib/farm.js"></script>
+<script src="../lib/market.js"></script>
+<script src="../lib/eventos.js"></script>
+<script src="icons.js"></script>
+<script src="pixel.js"></script>
+<script src="novidades-data.js"></script>
+<script src="../lib/level-goal.js"></script>
+<script src="app.js"></script>
+<script src="rota.js"></script>
+<script src="panels.js"></script>
+<script src="eventos.js"></script>
+<script src="guia-data.js"></script>
+<script src="guia.js"></script>
+<script src="moveset.js"></script>
+<script src="deck.js"></script>
+<script src="data-center-ui.js"></script>
+<script src="market-intel-ui.js"></script>
+<script src="dashboard-ui.js"></script>
+<script src="finance-ui.js"></script>
+<script src="resources-ui.js"></script>
+<script src="health-ui.js"></script>
+<script src="notifications-ui.js"></script>
+<script src="collection-ui.js"></script>
+<script src="level-goal-ui.js"></script>
+<script src="performance-ui.js"></script>
+</body>
+</html>

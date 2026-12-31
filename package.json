@@ -1,0 +1,75 @@
+{
+  "name": "pokeafk-deck",
+  "productName": "PokeAfk Deck",
+  "version": "0.1.25",
+  "description": "Central independente para pokeAFK: ferramentas, contas, lives e extensões.",
+  "main": "src/main.js",
+  "author": "Matz",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "test:e2e": "electron . --selftest",
+    "build:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "io.matz.pokeafk.deck",
+    "productName": "PokeAfk Deck",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "data/**/*",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY.md"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app-icon.ico",
+      "artifactName": "PokeAfk-Deck-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "PokeAfk Deck",
+      "uninstallDisplayName": "PokeAfk Deck"
+    },
+    "copyright": "Copyright © 2026 Matz",
+    "electronLanguages": [
+      "pt-BR",
+      "pt-PT",
+      "en-US",
+      "en-GB",
+      "es",
+      "es-419"
+    ],
+    "extraFiles": [
+      {
+        "from": "docs",
+        "to": "docs"
+      },
+      {
+        "from": "LICENSE",
+        "to": "docs/LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY.md",
+        "to": "docs/THIRD_PARTY.md"
+      },
+      {
+        "from": "README.txt",
+        "to": "README.txt"
+      }
+    ]
+  }
+}
