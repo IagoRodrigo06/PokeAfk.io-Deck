@@ -887,7 +887,7 @@ app.whenReady().then(() => {
    if(!Notification.isSupported())return false;const n=new Notification({title:'PokeAfk Deck · '+r.title,body:r.text,icon:appIcon(),silent:true});n.on('click',()=>{showWin();send('nav',{tab:'notificacoes'});});n.show();return true;
   },onChange:n=>{send('notifications:status',n);if(tray&&!tray.isDestroyed())tray.setToolTip('PokeAfk Deck · '+n+' notificações não lidas');}});
   valuables=new ValuableWatch({catalog:()=>engine.catalog,config:()=>notifications.cfg,onValue:(i,v,key)=>{
-    const name=v.name||speciesName(v.dex),parts=[(v.shiny?'✦ Shiny ':'')+name,v.level!==null?'Nv. '+v.level:null,v.total!==null?'IV '+v.total+'/186':null,v.score!==null?'IV útil '+v.score+'%':null].filter(Boolean),message=parts.join(' · ')+' — novo na coleção; origem não confirmada.';
+    const name=v.name||speciesName(v.dex),parts=[(v.shiny?'✦ Shiny ':'')+name,v.level!==null?'Nv. '+v.level:null,v.total!==null?'IV '+v.total+'/186':null,v.score!==null?'Perfil '+v.score+'%':null].filter(Boolean),message=parts.join(' · ')+' — novo na coleção; origem não confirmada.';
     if(alertCenter(i,'valuable','Pokémon valioso na coleção',message,{key:i+'|'+key,priority:v.shiny||v.perfect?'high':'normal'}))send('toast',message);
   }});
   dataCenter=new DataCenter({store,dashboard:account=>dashboard.query({account,days:7}),marketIntel:()=>marketIntel.query({}),accounts:()=>accounts.map(a=>({...accountState(a),box:a.col?.box??store.get().teams[a.i]?.box??null})),market:marketList,events:()=>evLive,version:app.getVersion()});

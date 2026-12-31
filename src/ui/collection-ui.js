@@ -2,7 +2,7 @@
 (()=>{
  const $=id=>document.getElementById(id),el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
  const colors=['#a89afb','#60cfbb','#f3b66a','#ed8fb6'];
- const roles={physical:'Físico',special:'Especial',mixed:'Misto',unknown:'Indisponível'},tiers={elite:'Elite',great:'Excelente',good:'Bom',common:'Comum',unknown:'Sem nota'};
+ const roles={physical:'Físico',special:'Especial',mixed:'Misto',unknown:'Indisponível'},tiers={elite:'Elite',great:'Excelente',good:'Bom',common:'Baixa adequação',unknown:'Sem nota'};
  const fmt=n=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:1}):'—',stamp=t=>Number.isFinite(t)?new Date(t).toLocaleString('pt-BR'):'Sem leitura';
  const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const PAGE=40;
@@ -20,13 +20,16 @@
  function row(r){
   const tr=el('tr'),td=el('td'),mon=el('div',undefined,'ci-mon'),img=el('img');img.src=monUrl(r.dex,r.shiny);img.alt='';img.loading='lazy';img.onerror=()=>{img.style.visibility='hidden';};
   const info=el('div',undefined,'ci-mon-info'),a=data.accounts.find(a=>a.account===r.account);info.append(el('b',(r.shiny?'✦ ':'')+r.name+(r.form?' · '+r.form:'')),el('small','Nv. '+fmt(r.level)+' · '+(a?.name||'Conta '+r.account)+' · '+(r.location==='team'?'Time':'Caixa')+' #'+r.index));mon.append(img,info);td.append(mon);tr.append(td);
-  const role=el('td'),rv=el('div',undefined,'ci-role');rv.append(el('b',roles[r.role]),el('small',r.role==='unknown'?'Base não validada':'ATQ '+fmt(r.baseAttack)+' / ATE '+fmt(r.baseSpecial)));role.append(rv);tr.append(role);
+  const role=el('td'),rv=el('div',undefined,'ci-role');rv.append(el('b',roles[r.role]),el('small',r.role==='unknown'?'Base não validada':'ATQ '+fmt(r.baseAttack)+' / ATE '+fmt(r.baseSpecial)));
+  if(r.baseRole==='mixed'&&r.role!=='mixed')rv.append(el('small','Base mista · perfil recomendado'));
+  if(r.score!==null){const options=el('small','Fís. '+fmt(r.physicalScore)+'% · Esp. '+fmt(r.specialScore)+'% · Misto '+fmt(r.mixedScore)+'%');options.title='Notas hipotéticas por distribuição de IV e natureza; a recomendação também respeita os ataques base.';rv.append(options);}role.append(rv);tr.append(role);
   tr.append(el('td',r.total===null?'—':fmt(r.total)+'/186','ci-total'));
-  const iv=el('td'),grid=el('div',undefined,'ci-iv-grid');for(let i=0;i<6;i++){const v=r.ivs?.[i],b=el('span',fmt(v),v===31?'ci-max':Number.isFinite(v)&&v<15?'ci-low':'');b.title=['HP','Ataque','Defesa','Ataque especial','Defesa especial','Velocidade'][i];grid.append(b);}iv.append(grid);tr.append(iv);
-  const rating=el('td'),score=el('div',r.score===null?'—':fmt(r.score)+'%','ci-score '+r.tier);rating.append(score,el('small',tiers[r.tier],'muted'));tr.append(rating);
+  const iv=el('td'),grid=el('div',undefined,'ci-iv-grid');for(let i=0;i<6;i++){const v=r.ivs?.[i],b=el('span',fmt(v),v===31?'ci-max':Number.isFinite(v)&&v<15&&!((r.role==='physical'&&i===3)||(r.role==='special'&&i===1))?'ci-low':'');b.title=['HP','Ataque','Defesa','Ataque especial','Defesa especial','Velocidade'][i]+((r.role==='physical'&&i===3)||(r.role==='special'&&i===1)?' · não pesa neste perfil':'');grid.append(b);}iv.append(grid);tr.append(iv);
+  const rating=el('td'),score=el('div',r.score===null?'—':fmt(r.score)+'%','ci-score '+r.tier);rating.append(score,el('small',tiers[r.tier],'muted'));
+  if(r.score!==null)rating.append(el('small','IV '+fmt(r.ivScore)+'% · '+(r.natureKnown?'nat. '+(r.natureAdjustment>0?'+':'')+fmt(r.natureAdjustment)+' pt':'natureza não validada'),'muted'));tr.append(rating);
   const tdTags=el('td'),tags=el('div',undefined,'ci-tags'),tag=(t,cls='')=>tags.append(el('span',t,'ci-tag '+cls));
   if(r.shiny)tag('Shiny','gold');if(r.perfect)tag('IV 186','gold');else if(r.highTotal)tag('IV 170+','green');
-  if(r.bestOfSpecies)tag('Melhor IV útil entre '+r.similar+' iguais','green');if(r.favorite)tag('Favorito');
+  if(r.bestOfSpecies)tag('Melhor perfil entre '+r.similar+' iguais','green');if(r.favorite)tag('Favorito');
   if(r.nature)tag(r.nature);
   if(r.score===null)tag(r.ivs?'Sem catálogo da forma':'IVs indisponíveis');
   if(!tags.children.length)tag('—');tdTags.append(tags);tr.append(tdTags);return tr;
@@ -38,7 +41,7 @@
  function render(){
   const s=data.summary,read=data.accounts.filter(a=>a.observedAt!==null||a.hasTeam||a.hasBox).length;
   $('ciStatus').textContent='Leitura automática · '+stamp(data.generatedAt)+' · '+read+'/4 contas com dados'+(data.catalogReady?'':' · Catálogo indisponível: IV total e shiny continuam visíveis.');
-  $('ciMetrics').replaceChildren(tile('Pokémon',s.total,fmt(s.knownIV)+' com IV completo'),tile('Shinies',s.shiny,'Identificados na coleção'),tile('IV 186',s.perfect,fmt(s.highTotal)+' com IV 170+'),tile('IV útil ≥ 95%',s.elite,'Perfil elite'),tile('IV útil ≥ 88%',s.elite+s.great,fmt(s.unrated)+' sem nota'));
+  $('ciMetrics').replaceChildren(tile('Pokémon',s.total,fmt(s.knownIV)+' com IV completo'),tile('Shinies',s.shiny,'Identificados na coleção'),tile('IV 186',s.perfect,fmt(s.highTotal)+' com IV 170+'),tile('Perfil ≥ 95%',s.elite,'Perfil elite'),tile('Perfil ≥ 88%',s.elite+s.great,fmt(s.unrated)+' sem nota'));
   const select=$('ciAccount'),v=select.value,opts=[el('option','Todas as contas')];opts[0].value='';for(const a of data.accounts){const o=el('option',a.name);o.value=String(a.account);opts.push(o);}select.replaceChildren(...opts);select.value=v;
   $('ciAccounts').replaceChildren(...data.accounts.map(a=>{
    const box=el('div',undefined,'ci-account');box.style.setProperty('--acc',colors[a.account-1]);const head=el('div',undefined,'ci-account-head');head.append(el('strong',a.name),el('span',a.connected?'Online':a.loaded?'Aberta':'Fechada','db-status'+(a.connected?' db-status--online':'')));box.append(head,el('span',a.hasTeam||a.hasBox?fmt(a.total)+' Pokémon · '+fmt(a.shiny)+' shiny':'Sem coleção recebida','ci-account-stat'),el('small',(a.hasTeam?'Time lido':'Time sem leitura')+' · '+(a.hasBox?'Caixa lida':'Caixa sem leitura')),el('small',stamp(a.observedAt)+(a.connected?' · última leitura':' · cache local')));return box;

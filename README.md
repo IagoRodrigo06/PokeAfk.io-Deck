@@ -1,13 +1,13 @@
 # PokeAfk Deck
 
-**Versão 0.2.0 · Matz · Windows x64**
+**Versão 0.2.1 · Matz · Windows x64**
 
 Aplicativo desktop independente para organizar contas do pokeAFK, analisar dados de jogo e acompanhar o progresso. Desenvolvido com Electron e JavaScript.
 
 ## Recursos
 - Até quatro contas com sessões isoladas, grade, foco e execução em segundo plano.
 - Dashboard, Hunts, simulador de rota, calculadora e metas de XP.
-- Avaliador de coleção, inteligência de mercado, finanças e estoque.
+- Avaliador de coleção com perfis físico/especial/misto e natureza, inteligência de mercado, finanças e estoque.
 - Saúde das contas, notificações locais e integrações Discord/ntfy.
 - Gerenciador de lives Twitch/Kick, extensões locais e API de entrada autorizada.
 - Perfis de desempenho, central de dados e API local de leitura.
@@ -32,7 +32,7 @@ Para gerar o instalador Windows:
 npm run build:win
 ```
 
-O instalador será produzido em `dist/`. O build depende de acesso aos pacotes npm e aos artefatos oficiais do Electron/electron-builder. O instalador novo não foi validado em Windows neste ambiente. A versão portátil 0.2.0 foi empacotada e verificada separadamente. Veja [README.txt](README.txt) para instruções de instalação, atualização e uso.
+O instalador será produzido em `dist/`. O build depende de acesso aos pacotes npm e aos artefatos oficiais do Electron/electron-builder. O instalador novo não foi validado em Windows neste ambiente. A versão portátil 0.2.1 foi empacotada e verificada separadamente. Veja [README.txt](README.txt) para instruções de instalação, atualização e uso.
 
 ## Estrutura
 
@@ -57,4 +57,4 @@ O projeto é independente do jogo e das plataformas de streaming. Consulte [LICE
 
 ## Estado da versão
 
-97 testes automatizados aprovados na versão 0.1.25. Validação de execução real em Windows, plataformas externas e extensões individuais continua necessária.
+101 testes automatizados aprovados na versão 0.2.1. Validação de execução real em Windows, plataformas externas e extensões individuais continua necessária.

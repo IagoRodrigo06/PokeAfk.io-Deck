@@ -1,4 +1,4 @@
-POKEAFK DECK 0.2.0 | Matz
+POKEAFK DECK 0.2.1 | Matz
 Versão portátil Windows x64 - experimental
 
 1. Extraia TODO o ZIP para uma pasta própria (não execute dentro do ZIP).
@@ -122,3 +122,5 @@ com limite liberado e taxa após bônus/penalidades. Sem curva abaixo de
 0.1.25: identidade permanente, sem animações ou calendário sazonal. A bandeja e as janelas carregam diretamente o ícone do Deck. Para atualizar, encerre completamente a versão anterior e extraia em pasta nova. Se o Windows conservar o ícone de um atalho fixado antigo, desafixe-o e fixe o novo executável.
 
 0.2.0: nova interface de workspace, seis áreas de navegação e acesso fixo a Contas. Os recursos existentes são mantidos em subabas.
+
+0.2.1: avaliador com notas por perfil e natureza; Shinies e IV total independentes da nota competitiva.

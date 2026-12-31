@@ -1,6 +1,10 @@
 'use strict';
 // Tudo que entrou em cada versão (Ajustes → Atualizações). Mais nova primeiro. Tipos: novo, melhor, corrigido.
 const NOVIDADES = [
+  { v: "0.2.1", d: "31/12/2026", t: "Avaliação inteligente de Pokémon", i: [
+    ["melhor", "Perfis físico, especial e misto com leitura de natureza e IVs estratégicos."],
+    ["corrigido", "Pokémon de base mista recebem a função mais adequada; o ataque não utilizado não penaliza a nota."],
+    ["melhor", "Shinies e IV total continuam destacados independentemente da qualidade do perfil."]] },
   { v: "0.2.0", d: "31/12/2026", t: "Novo workspace", i: [
     ["novo", "Identidade visual minimalista, navegação por áreas e seções contextuais."],
     ["melhor", "Contas fixas no menu e acesso rápido no cabeçalho; todos os módulos continuam disponíveis."]] },

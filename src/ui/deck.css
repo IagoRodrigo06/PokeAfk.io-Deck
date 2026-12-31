@@ -112,3 +112,6 @@ html,body{background:#2b2925}.bg-glow{background:radial-gradient(ellipse at top 
 
 /* Brand identity */
 .topbar .brand .app-logo{width:32px;height:32px;object-fit:contain;flex:none;margin-right:5px;align-self:center}
+
+/* Keep profile breakdown compact and readable. */
+.ci-role small,.ci-score+small{white-space:normal}.ci-table td:nth-child(5)>small{display:block;margin-top:3px}.ci-table td:nth-child(2){min-width:154px}.ci-table td:nth-child(5){min-width:112px}
