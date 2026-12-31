@@ -1,6 +1,6 @@
 # PokeAfk Deck
 
-**Versão 0.1.25 · Matz · Windows x64**
+**Versão 0.2.0 · Matz · Windows x64**
 
 Aplicativo desktop independente para organizar contas do pokeAFK, analisar dados de jogo e acompanhar o progresso. Desenvolvido com Electron e JavaScript.
 
@@ -11,6 +11,10 @@ Aplicativo desktop independente para organizar contas do pokeAFK, analisar dados
 - Saúde das contas, notificações locais e integrações Discord/ntfy.
 - Gerenciador de lives Twitch/Kick, extensões locais e API de entrada autorizada.
 - Perfis de desempenho, central de dados e API local de leitura.
+
+## Navegação do workspace
+
+Contas fica fixo acima da rolagem lateral. Monitoramento reúne Dashboard, Saúde, Alertas e Eventos; Progressão reúne Hunts, Farm XP, Metas XP, Calculadora e Histórico; Coleção e estoque reúne Avaliador, Bolsa e Recursos; Mercado e finanças reúne Mercado e Financeiro; Ferramentas reúne Lives, Extensões, Dados/API e Guia. Ajustes continua disponível. As áreas lembram a seção visitada durante a execução. Ao ocultar o menu, Contas permanece acessível pelo cabeçalho. As sessões e o armazenamento local não mudaram.
 
 ## Desenvolvimento
 
@@ -28,7 +32,7 @@ Para gerar o instalador Windows:
 npm run build:win
 ```
 
-O instalador será produzido em `dist/`. O build depende de acesso aos pacotes npm e aos artefatos oficiais do Electron/electron-builder. O instalador novo não foi validado em Windows neste ambiente. A versão portátil 0.1.25 foi empacotada e verificada separadamente. Veja [README.txt](README.txt) para instruções de instalação, atualização e uso.
+O instalador será produzido em `dist/`. O build depende de acesso aos pacotes npm e aos artefatos oficiais do Electron/electron-builder. O instalador novo não foi validado em Windows neste ambiente. A versão portátil 0.2.0 foi empacotada e verificada separadamente. Veja [README.txt](README.txt) para instruções de instalação, atualização e uso.
 
 ## Estrutura
 

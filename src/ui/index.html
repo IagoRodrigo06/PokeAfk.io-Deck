@@ -7,24 +7,15 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="gba.css">
 <link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body class="t-contas">
 <div class="bg-glow" aria-hidden="true"></div>
 <header class="topbar">
   <button class="ib side-toggle" id="sideToggle" title="Esconder ou mostrar a barra lateral"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg></button>
-  <div class="brand"><img class="app-logo" src="../../assets/app-icon.png" alt=""><b>POKEAFK</b><em> DECK</em><small id="ver"></small><span class="beta" title="Edição gratuita e de código aberto">COMMUNITY</span></div>
-  <span class="credit">Feito por <b>Matz</b></span>
+  <div class="brand"><img class="app-logo" src="../../assets/app-icon.png" alt=""><b>PokeAfk</b><em> Deck</em><small id="ver"></small></div>
+  <span class="credit">by Matz</span><button class="ghost sm" id="quickAccounts" title="Voltar às contas">Contas</button>
   <div id="toasts" class="toasts" aria-live="polite"></div>
-  <div class="top-ctl" id="contasCtl">
-    <div class="seg" id="layoutSeg">
-      <button data-mode="grid" class="on" title="Grade 2×2">▦ 2×2</button>
-      <button data-mode="focus" data-f="0" title="Só a conta 1">1</button><button data-mode="focus" data-f="1" title="Só a conta 2">2</button><button data-mode="focus" data-f="2" title="Só a conta 3">3</button><button data-mode="focus" data-f="3" title="Só a conta 4">4</button>
-    </div>
-    <button class="ghost sm" id="openAll">Abrir as 4</button>
-    <button class="ghost sm sync" id="syncAll" title="Abre as contas fechadas, recarrega as 4 juntas, iguala o zoom pela Conta 1 e relê time e PC"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 6 6 0 0 1-.7 2.8l1.5 1.5A8 8 0 0 0 20 12a8 8 0 0 0-8-8zm0 14a6 6 0 0 1-6-6c0-1 .25-1.97.7-2.8L5.2 7.7A8 8 0 0 0 4 12a8 8 0 0 0 8 8v3l4-4-4-4z"/></svg>ATUALIZAR TODAS</button>
-  </div>
-  <div class="sw-ctl" title="Imagem do jogo nas 4 contas. Cada conta também tem o próprio botão."><span>🖥️ <em>Imagem</em></span><div class="sw" id="imgSeg"><button data-v="original">Original</button><button data-v="4k">4K</button></div></div>
-  <button class="mute" id="evToggle" title="Mostrar ou esconder o painel de raids e eventos ao lado das contas"><i>🔔</i><span>Eventos</span></button>
   <div class="mutes">
     <button class="mute" id="muteGame" title="Silencia o som dos jogos. Os avisos do PokeAfk Deck (shiny, radar) continuam tocando."><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg><span>Mute jogo</span></button>
     <button class="mute" id="muteAll" title="Silencia tudo: o som dos jogos e os avisos do PokeAfk Deck."><svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.45 2.45c.03-.2.05-.42.05-.65zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg><span>Mute all</span></button>
@@ -32,35 +23,55 @@
   <button class="upd" id="updPill" hidden title="Ver novidades e atualizar"><b>NOVA VERSÃO</b><span></span></button>
   <div class="engine" id="engineChip" title="Motor de cálculo"><i></i><span>Motor iniciando…</span></div>
 </header>
-<aside class="side">
-  <div class="side-scroll">
-  <nav id="nav">
-    <button data-tab="contas" class="on"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Contas</span></button>
-    <button data-tab="dashboard"><span class="deck-nav-ico">▥</span><span>Dashboard</span></button>
-    <button data-tab="notificacoes"><span class="deck-nav-ico">♢</span><span>Alertas</span><b class="badge" id="ntBadge" hidden>0</b></button>
-    <button data-tab="saude"><span class="deck-nav-ico">♥</span><span>Saúde</span><b class="badge" id="heBadge" hidden>0</b></button>
-    <button data-tab="recursos"><span class="deck-nav-ico">▦</span><span>Recursos</span><b class="badge" id="rwBadge" hidden>0</b></button>
-    <button data-tab="financeiro"><span class="deck-nav-ico">₽</span><span>Financeiro</span></button>
-    <button data-tab="colecao"><span class="deck-nav-ico">◈</span><span>Coleção</span></button>
-    <button data-tab="hunts"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg><span>Hunts</span></button>
-    <button data-tab="dados"><span class="deck-nav-ico">▤</span><span>Dados</span></button>
-    <button data-tab="calc"><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 5v4h8V5zM8 12h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2zM8 16h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2z"/></svg><span>Calcular</span></button>
-    <button data-tab="levels"><span class="deck-nav-ico">↗</span><span>Metas XP</span></button>
-    <button data-tab="farm"><svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zM5 10h3v8H5zm5-6h3v14h-3zm5 9h3v5h-3z"/></svg><span>Farm XP</span></button>
-    <button data-tab="eventos"><svg viewBox="0 0 24 24"></svg><span>Eventos</span><b class="badge" id="evBadge" hidden>0</b></button>
-    <button data-tab="radar"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4zm0 4a2 2 0 1 0 2 2l7-7-1.4-1.4z"/></svg><span>Mercado</span><b class="badge" id="radarBadge" hidden>0</b></button>
-    <button data-tab="bolsa"><svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h2V6a2 2 0 0 1 2-2zm0 3h6V6H9zm-4 4v2h14v-2z"/></svg><span>Bolsa</span></button>
-    <button data-tab="hist"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L15 10h7V3l-2.64 2.64A9 9 0 0 0 13 3zm-1 5v5l4 2.5.8-1.3-3.3-2V8z"/></svg><span>Histórico</span></button>
-    <button data-tab="guia"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.3 5.2 7.9 4.5 5 4.5c-1 0-2 .1-3 .3v14.4c1-.2 2-.3 3-.3 2.9 0 5.3.7 7 2 1.7-1.3 4.1-2 7-2 1 0 2 .1 3 .3V4.8c-1-.2-2-.3-3-.3-2.9 0-5.3.7-7 2zm-1 11.6c-1.6-.8-3.6-1.2-6-1.2-.3 0-.7 0-1 .1V6.6l1-.1c2.3 0 4.3.5 6 1.5zm9-1.1c-.3-.1-.7-.1-1-.1-2.4 0-4.4.4-6 1.2V8c1.7-1 3.7-1.5 6-1.5l1 .1z"/></svg><span>Guia</span></button>
-    <button data-tab="lives"><span class="deck-nav-ico">◉</span><span>Lives</span></button>
-    <button data-tab="extensoes"><span class="deck-nav-ico">▦</span><span>Extensões</span></button>
-    <button data-tab="ajustes"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>Ajustes</span></button>
+<aside class="side" aria-label="Áreas do aplicativo">
+  <nav id="accountNav" aria-label="Contas">
+    <button data-tab="contas" class="on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Contas</span></button>
   </nav>
-  <nav id="navGames" aria-label="Meus jogos"></nav>
+  <div class="side-scroll">
+    <nav id="groupNav" aria-label="Áreas"><button data-group="monitor"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M6 13h3l2-5 3 9 2-4h2"/></svg><span>Monitoramento</span><i class="group-dot" hidden></i></button>
+<button data-group="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-6 4 4 8-10M15 6h6v6"/></svg><span>Progressão</span><i class="group-dot" hidden></i></button>
+<button data-group="inventory"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 12h18M8 7V4h8v3M10 12v3h4v-3"/></svg><span>Coleção e estoque</span><i class="group-dot" hidden></i></button>
+<button data-group="market"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg><span>Mercado e finanças</span><i class="group-dot" hidden></i></button>
+<button data-group="tools"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Ferramentas</span><i class="group-dot" hidden></i></button>
+<button data-group="settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>Ajustes</span><i class="group-dot" hidden></i></button>
+</nav>
+    <nav id="navGames" aria-label="Meus jogos"></nav>
   </div>
-  <div class="side-foot" title="Sem compras automáticas. Login só no site oficial."><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg><span>Seguro</span></div>
+  <div class="side-foot"><span>PokeAfk Deck · Matz</span></div>
 </aside>
-
+<div class="contextbar" id="contextbar">
+  <nav id="nav" aria-label="Seções da área"><button data-tab="dashboard" hidden>Visão geral</button>
+<button data-tab="notificacoes" hidden>Alertas<b class="badge" id="ntBadge" hidden>0</b></button>
+<button data-tab="saude" hidden>Saúde<b class="badge" id="heBadge" hidden>0</b></button>
+<button data-tab="recursos" hidden>Estoque e alertas<b class="badge" id="rwBadge" hidden>0</b></button>
+<button data-tab="financeiro" hidden>Financeiro</button>
+<button data-tab="colecao" hidden>Avaliador</button>
+<button data-tab="hunts" hidden>Hunts</button>
+<button data-tab="dados" hidden>Dados e API</button>
+<button data-tab="calc" hidden>Calculadora</button>
+<button data-tab="levels" hidden>Metas de XP</button>
+<button data-tab="farm" hidden>Farm XP</button>
+<button data-tab="eventos" hidden>Eventos<b class="badge" id="evBadge" hidden>0</b></button>
+<button data-tab="radar" hidden>Mercado<b class="badge" id="radarBadge" hidden>0</b></button>
+<button data-tab="bolsa" hidden>Bolsa</button>
+<button data-tab="hist" hidden>Histórico</button>
+<button data-tab="guia" hidden>Guia</button>
+<button data-tab="lives" hidden>Lives</button>
+<button data-tab="extensoes" hidden>Extensões</button>
+<button data-tab="ajustes" hidden>Preferências</button>
+</nav>
+  <div id="accountTools">  <div class="top-ctl" id="contasCtl">
+    <div class="seg" id="layoutSeg">
+      <button data-mode="grid" class="on" title="Grade 2×2">▦ 2×2</button>
+      <button data-mode="focus" data-f="0" title="Só a conta 1">1</button><button data-mode="focus" data-f="1" title="Só a conta 2">2</button><button data-mode="focus" data-f="2" title="Só a conta 3">3</button><button data-mode="focus" data-f="3" title="Só a conta 4">4</button>
+    </div>
+    <button class="ghost sm" id="openAll">Abrir as 4</button>
+    <button class="ghost sm sync" id="syncAll" title="Abre as contas fechadas, recarrega as 4 juntas, iguala o zoom pela Conta 1 e relê time e PC"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 6 6 0 0 1-.7 2.8l1.5 1.5A8 8 0 0 0 20 12a8 8 0 0 0-8-8zm0 14a6 6 0 0 1-6-6c0-1 .25-1.97.7-2.8L5.2 7.7A8 8 0 0 0 4 12a8 8 0 0 0 8 8v3l4-4-4-4z"/></svg>Atualizar todas</button>
+  </div>
+  <div class="sw-ctl" title="Imagem do jogo nas 4 contas. Cada conta também tem o próprio botão."><span>🖥️ <em>Imagem</em></span><div class="sw" id="imgSeg"><button data-v="original">Original</button><button data-v="4k">4K</button></div></div>
+  <button class="mute" id="evToggle" title="Mostrar ou esconder o painel de raids e eventos ao lado das contas"><i>🔔</i><span>Eventos</span></button>
+</div>
+</div>
 <main id="main">
   <div class="watermark" aria-hidden="true">PokeAfk Deck · Matz</div>
   <!-- CONTAS -->
@@ -598,6 +609,7 @@
 <script src="pixel.js"></script>
 <script src="novidades-data.js"></script>
 <script src="../lib/level-goal.js"></script>
+<script src="workspace.js"></script>
 <script src="app.js"></script>
 <script src="rota.js"></script>
 <script src="panels.js"></script>

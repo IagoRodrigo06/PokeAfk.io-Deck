@@ -1,0 +1,170 @@
+/* PokeAfk Deck 0.2: a neutral desktop workspace, independent of the game artwork. */
+:root {
+  --bg:#17191c; --bg2:#1e2024; --ink:#141619; --cream:#202226; --cream2:#1b1d20;
+  --box:#282b30; --hov:#30343a; --sel:#3b342c; --well:#181a1d;
+  --shell:#202226; --shell2:#1b1d20; --shell3:#35383e; --deep:#121416; --edge:#34373d; --soft:#35383d;
+  --dots:#3b3d42; --tx:#f1f1ef; --mut:#b6b9bf; --dim:#969ba3; --line:#34373d; --line2:#4a4e56;
+  --panel:var(--cream); --panel2:var(--box); --neon:#f39c53; --neon2:#d78a42; --cyan:#77cbb4;
+  --pink:#ef8796; --gold:#e8be73; --red:#d85d62; --green:#79cba4; --teal:#73c5af;
+  --deck-accent:#79cba4; --deck-blue:#8faddc; --deck-panel:var(--cream); --deck-border:var(--line);
+  --r:10px; --top:44px; --context:52px; --side:190px; --glow:none;
+  --px:"Segoe UI",system-ui,sans-serif; --font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+html,body { background:var(--bg); color:var(--tx); font:400 14px/1.5 var(--font); }
+.bg-glow { display:none; }
+h1, .toolbar h1 { font:650 26px/1.25 var(--font)!important; letter-spacing:-.7px; text-shadow:none; color:var(--tx); }
+h2,.panel>h2 {font:650 16px/1.4 var(--font)!important; letter-spacing:0; text-transform:none;}
+h3 {font-weight:650}
+h1,h2,h3,.brand,.num,.hero .t,.kpi b,.lg-hero>strong {font-size-adjust:none!important}
+.muted,.fine {color:var(--mut)}
+button {font-family:var(--font); -webkit-app-region:no-drag}
+button:focus-visible, input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px solid var(--neon);outline-offset:2px}
+[hidden] {display:none!important}
+
+/* Native window title bar. All game-specific controls have their own row. */
+.topbar {height:var(--top);background:#202226;border-bottom:1px solid var(--line);padding:0 146px 0 12px;gap:12px;}
+.topbar .brand {align-items:center;letter-spacing:0;gap:3px;font-size:16px}
+.topbar .brand b,.topbar .brand em {font:650 16px var(--font)!important;letter-spacing:-.2px;color:var(--tx);-webkit-text-fill-color:var(--tx)}
+.topbar .brand em {color:#f39c53;-webkit-text-fill-color:#f39c53}
+.topbar .brand small {color:var(--dim);font:400 11px var(--font);margin-left:8px;}
+.topbar .brand .app-logo {width:27px;height:27px;margin-right:5px}
+.topbar .credit {color:var(--dim);font-size:11px;display:inline}
+.topbar .side-toggle {width:30px;height:30px;border-radius:6px;margin:0;color:var(--mut)}
+.topbar .mute,.topbar button.ghost {background:var(--box);border:1px solid var(--line);border-radius:6px;color:var(--mut);font:500 12px var(--font);height:29px;padding:0 9px;box-shadow:none}
+.topbar .mute.on {background:#41282c;border-color:#694047;color:#ffb8be}
+.topbar .mute span,.topbar .engine span {display:inline!important}
+.topbar .engine {color:var(--mut);font-size:11px}
+.topbar .engine i {width:7px;height:7px;animation:none}
+.topbar #quickAccounts {display:none}
+body.noside .topbar #quickAccounts {display:inline-flex;align-items:center;color:var(--neon)}
+.toasts {position:fixed;top:calc(var(--top) + 9px);right:20px;max-width:min(650px,80vw);z-index:20;pointer-events:none}
+.toast {pointer-events:auto;border:1px solid var(--line2);background:#30343a;color:var(--tx);box-shadow:0 4px 14px #0005;border-radius:8px;padding:9px 13px;white-space:normal;font-weight:500}
+@media(max-width:1250px){.topbar .credit{display:none}.topbar .mute span{display:none!important}}
+
+/* Fixed Accounts entry; only the area/other games collection can scroll. */
+.side {width:var(--side);top:var(--top);background:#1b1d20;border-right:1px solid var(--line);padding:12px 10px 10px;gap:12px;transition:none;}
+.side-scroll {flex:1;min-height:0;overflow:auto;margin:0;padding:0;mask-image:none;scrollbar-width:thin}
+.side nav {gap:4px}
+.side nav button {display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:42px;padding:9px 10px;color:var(--mut);font:500 13px/1.3 var(--font);text-align:left;border:1px solid transparent;border-radius:7px;box-shadow:none;letter-spacing:0}
+.side nav button svg {width:19px;height:19px;fill:none;stroke:currentColor;flex:none}
+.side nav button:hover svg {transform:none}
+.side nav button.on,.side nav button.on span {color:var(--neon);background:transparent;box-shadow:none}
+.side nav button.on {background:#302820;border-color:#54402f;color:#f7b77f}
+.side nav button:hover:not(.on) {background:var(--box);color:var(--tx)}
+.side nav button.on::before {display:none}
+#accountNav {flex:none;padding-bottom:11px;border-bottom:1px solid var(--line)}
+#accountNav button {font-weight:650;min-height:44px}
+.group-dot {width:7px;height:7px;border-radius:50%;background:var(--neon);margin-left:auto;flex:none}
+.side-foot {flex:none;align-items:flex-start;justify-content:flex-start;margin:0;border-top:1px solid var(--line);padding:10px 4px 0;color:var(--dim);font-size:11px;}
+#navGames button span {max-width:110px}
+#navGames .nav-new {justify-content:center;border:1px dashed var(--line2);color:var(--mut);min-height:33px;font-size:12px}
+#navGames .nav-game {background:var(--box);border:1px solid var(--line);border-radius:8px;margin:4px 0}
+#navGames .nav-game.on {border-color:var(--neon)}
+#navGames .nav-accs {gap:5px}
+#navGames .nav-accs button {width:29px;height:23px;min-height:0;justify-content:center;padding:0;border-radius:4px;font-size:11px}
+body.noside .side {display:none}
+/* The fixed context row is independent of the content scroll. */
+.contextbar {position:fixed;top:var(--top);left:var(--side);right:0;height:var(--context);z-index:3;display:flex;align-items:center;gap:10px;padding:0 18px;background:var(--cream);border-bottom:1px solid var(--line);overflow:hidden}
+#nav {display:flex;align-items:center;gap:6px;min-width:0;overflow:auto;scrollbar-width:thin;height:100%}
+#nav button {position:relative;display:flex;align-items:center;justify-content:center;gap:7px;flex:none;white-space:nowrap;cursor:pointer;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;height:100%;padding:0 13px;color:var(--mut);font:500 13px var(--font)}
+#nav button:hover {color:var(--tx);background:var(--box)}
+#nav button.on {border-bottom-color:var(--neon);color:#ffb47a;font-weight:650}
+#nav .badge {position:static;min-width:17px;line-height:17px;padding:0 5px;background:#51352a;color:#ffc291;font:600 10px/17px var(--font);border:0;border-radius:5px;box-shadow:none}
+#accountTools {display:none;align-items:center;gap:13px;min-width:0;overflow:auto;scrollbar-width:thin;width:100%;height:100%}
+body.t-contas #accountTools,body.panel-open #accountTools {display:flex}
+body.t-contas #nav,body.t-jogo #nav {display:none}
+body.t-jogo:not(.panel-open) .contextbar::before {content:"Outros jogos";font-weight:600;color:var(--mut)}
+#accountTools .top-ctl {gap:8px}
+#accountTools .sw-ctl {flex:none}
+#accountTools .sw-ctl em {display:inline;font-style:normal}
+#accountTools .seg,#accountTools .sw {border:1px solid var(--line);background:var(--well);border-radius:7px;padding:3px;gap:2px}
+#accountTools .seg button,#accountTools .sw button {font:600 12px var(--font);padding:4px 9px;color:var(--mut);border-radius:4px}
+#accountTools .seg button.on,#accountTools .sw button.on {background:#e29b5f;color:#211b16}
+#accountTools .ghost,#accountTools .mute {height:30px;white-space:nowrap;margin:0}
+#accountTools #evToggle {margin-left:auto}
+body.panel-open #accountTools .sw-ctl {display:none}
+main {top:calc(var(--top) + var(--context));left:var(--side);padding:24px 26px 32px;transition:none;scrollbar-gutter:stable;}
+body.t-contas main,body.panel-open main {padding:10px;scrollbar-gutter:auto;}
+.tab {animation:none;}
+.watermark {display:none}
+@media(max-width:1250px){:root{--side:168px}main{padding:20px}#accountTools{gap:7px}.contextbar{padding:0 10px}#accountTools .sw-ctl>span{display:none}.side nav button{font-size:12px;padding:8px;gap:7px}}
+body.noside{--side:0px}
+
+/* Flat components, clean typography, no bevels or arcade gradients. */
+.panel,.g-card,.g-hero,.tier,.lic-box,.pg-card,.bag-card,.hero,.now,.hm,.hh-top,.rule,.upd-box,.pf-mine,.lic-pc,.rt-v,.db-panel {
+ border:1px solid var(--line);border-radius:10px;box-shadow:none;backdrop-filter:none;
+}
+.panel,.g-card,.g-hero,.tier,.lic-box,.pg-card,.bag-card,.db-panel {background:var(--cream)}
+.panel {padding:18px}
+.hero {background:#292b30;color:var(--tx);border-left:3px solid var(--neon);padding:22px}
+.hero .t {font:650 26px/1.25 var(--font)!important;letter-spacing:-.5px}
+.hero .s,.hero .k,.hero-empty,.kpi span {color:var(--mut)}
+.hero .kpi,.kpi {background:var(--well);border:1px solid var(--line);border-radius:7px;box-shadow:none}
+.hero .kpi b,.kpi b {font:650 23px/1.2 var(--font)!important}
+.hh-top.p1 {border:1px solid #aa733c;background:#342b22}
+.hh-top.sf {border-color:#4b8b70}
+.now {background:var(--cream);border-left:3px solid var(--green)}
+.barra,.barra.red,.barra.teal,.barra.roxo,.barra.ouro {background:var(--box);color:var(--tx);border:1px solid var(--line);border-radius:7px;font:650 15px var(--font)!important}
+button.cta,button.ghost,button.sm,.chip,.gtabs button,.seg button,.syncb,.k4b {font-family:var(--font)!important;font-size-adjust:none!important;font-weight:600!important;box-shadow:none!important;text-shadow:none;}
+button.cta {background:#e5a16a;color:#231c16;border:1px solid #efae7a;border-radius:7px;font-size:13px;padding:9px 14px}
+button.cta:hover {background:#f1b585;filter:none;transform:none}
+button.ghost {background:var(--box);color:var(--tx);border:1px solid var(--line2);border-radius:7px;font-size:12px;padding:7px 12px;}
+button.ghost:hover {background:var(--hov);border-color:var(--neon)}
+button.sm {padding:5px 9px;font-size:11px;border-width:1px}
+button.cta:active,button.ghost:active {transform:none}
+.seg,.gtabs {background:var(--well);padding:3px;border-radius:7px;gap:3px}
+.seg button,.gtabs button {color:var(--mut);border:1px solid transparent;border-radius:5px;background:transparent;font-size:12px;padding:7px 10px;}
+.seg button.on,.gtabs button.on,.panel .seg button.on,.g-hero .seg button.on {background:var(--box);color:#ffb77e;border-color:var(--line2);box-shadow:none}
+.chip {border:1px solid var(--line2);background:var(--box);color:var(--mut);border-radius:6px}
+.chip.on {color:#ffc498;background:#382c22;border-color:#98683f}
+input,select,textarea,.pf-list {background:var(--well);border:1px solid var(--line2);border-radius:6px;color:var(--tx);font-weight:400}
+input:focus,select:focus,textarea:focus {background:var(--well);border-color:var(--neon);box-shadow:none}
+input[type=checkbox],input[type=range] {accent-color:var(--neon)}
+select option,select optgroup {background:var(--box);color:var(--tx)}
+.tbl th {background:var(--well);color:var(--mut);font-weight:600;border-bottom:1px solid var(--line)}
+.tbl td {border-bottom:1px solid var(--line)}
+.tbl tbody tr:hover,.tbl tr.lnk:hover td {background:var(--hov)}
+.tbl tr.top td {background:var(--sel)}
+.db-metric,.db-account,.he-account,.rw-account,.ci-card,.fi-summary,.deck-item {background:var(--cream);box-shadow:none;border-radius:9px;}
+.db-metric {border-color:var(--line);padding:15px}
+.db-metric strong,.db-metric b {font-family:var(--font)!important;letter-spacing:-.5px;font-weight:650}
+.db-section-head h2 {font-size:16px!important;text-transform:none}
+.db-head {margin-bottom:20px}
+.db-chart-wrap {background:var(--well);border-radius:8px}
+.db-account {border-radius:9px}
+.cell {border:1px solid var(--line2);border-radius:8px;box-shadow:none}
+.cell.online{border-color:#4b846e}
+.cell.warn{border-color:#9c7842;box-shadow:none}
+.cell.bad{border-color:#a85a60;box-shadow:none}
+.cell-h {height:38px;background:var(--cream);border-bottom:1px solid var(--line);border-radius:0;padding:0 8px}
+.cell-h .num {font:650 12px var(--font)!important;border-radius:5px}
+.cell-h input.nm {font-weight:650;border:1px solid transparent;color:var(--tx);padding:2px 4px}
+.cell-h .tr {color:var(--mut)}
+.cell-b {background:#181a1d;border-radius:0}
+.cell-b .scene,.cell-b .ph-ball {display:none}
+.cell-b .phmsg {background:transparent;color:var(--mut);font-weight:500}
+.syncb,.k4b {background:var(--box);border:1px solid var(--line2);color:var(--mut);border-radius:5px;height:25px}
+.k4b.on {background:#e5a16a;color:#231c16;border-color:#e5a16a}
+.cell-h .acts .ib {color:var(--mut)}
+.ib:hover {background:var(--hov);color:var(--tx)}
+.grid4 {gap:10px}
+#tab-lives,#tab-extensoes {padding:0}
+#tab-lives{overflow:visible}
+::-webkit-scrollbar {width:9px;height:9px}
+::-webkit-scrollbar-track {background:var(--well)}
+::-webkit-scrollbar-thumb {background:#50545a;border:2px solid var(--well);border-radius:8px}
+/* Finish remaining module-specific surfaces and improve density at small window sizes. */
+.topbar .mutes {margin-left:auto}
+#tab-dados {padding:0;overflow:visible}
+.db-account,.db-metric,.dc-account,.dc-metric,.he-account,.rw-account,.fi-account,.ci-card {background:var(--cream);border-color:var(--line)}
+.db-coin,.db-mon-sprite,.db-team img,.he-hunt,.nt-card,.he-alert,.perf-profile,.dc-message,.lg-info {background:var(--box)}
+.db-coin span,.db-pair>span,.db-pair small,.db-coin small {color:var(--mut)}
+.db-account .db-kicker {color:var(--mut);font-size:10px;letter-spacing:.05em}
+.db-metric>strong,.dc-metric strong {color:var(--tx);font-weight:650}
+.db-metric:nth-child(2)>strong,.db-coin:first-child strong {color:#edb982}
+.db-account .db-status {white-space:nowrap;flex:none}
+.db-accounts {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1340px){body:not(.noside) .db-accounts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1150px){.db-metrics,.dc-metrics,.dc-accounts,.perf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notice,.upd-screen>div {border:1px solid var(--line2);box-shadow:0 6px 18px #0005;border-radius:9px}
+.notice.update {background:var(--cream);border-color:var(--neon);animation:none}

@@ -1,7 +1,7 @@
 {
   "name": "pokeafk-deck",
   "productName": "PokeAfk Deck",
-  "version": "0.1.25",
+  "version": "0.2.0",
   "description": "Central independente para pokeAFK: ferramentas, contas, lives e extensões.",
   "main": "src/main.js",
   "author": "Matz",

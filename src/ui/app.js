@@ -20,10 +20,6 @@ const natLabel = (n, i) => { const up = Math.floor(i / 5), dn = i % 5; return up
 
 let S = { store: null, accounts: [], engine: {}, catalog: null, curve: [] };
 
-// ---------- ícones (menu, títulos e logo) ----------
-const NAV_EMOJI = { hunts: '🌿', farm: '📈', eventos: '🔔', radar: '🏷️', bolsa: '🎒', hist: '📜', guia: '📖', ajustes: '⚙️' };
-const navIcon = t => t === 'contas' ? pxBall('#e0483e') : t === 'calc' ? monImg(137, false, 'nav-mon') : NAV_EMOJI[t] ? `<i class="nav-em">${NAV_EMOJI[t]}</i>` : '';
-$$('#nav button').forEach(b => { const s = b.querySelector('svg'), n = navIcon(b.dataset.tab); if (s && n) s.outerHTML = n; });
 const sel = { hunts: 0, farm: 0, hist: 0 };
 const lastSim = {};
 let tab = 'contas';
@@ -70,9 +66,11 @@ function profile(i) {
 
 // ---------- navegação ----------
 function go(t) {
+  const previous = tab;
   tab = t;
   document.body.classList.forEach(c => c.startsWith('t-') && document.body.classList.remove(c)); document.body.classList.add('t-' + t);
-  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  workspaceNav.select(t);
+  if (previous !== t) $('#main').scrollTop = 0;
   $$('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + t));
   if (t === 'radar') { if ($('#radarBadge').textContent !== '0') radarView('alertas'); fillMarketForm(); renderMarket(); $('#radarBadge').hidden = true; $('#radarBadge').textContent = '0'; renderRadar(); }
   if (t === 'hist') refresh().then(renderHist);
@@ -98,7 +96,7 @@ function go(t) {
   if(window.LevelGoalUI)window.LevelGoalUI.tab(t);
   if(window.DeckPerformance)window.DeckPerformance.tab(t);
 }
-$$('#nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
+const workspaceNav = DeckWorkspace.mount(document, go);
 
 function accSegs() {
   $$('.acc-seg').forEach(seg => {

@@ -1,6 +1,9 @@
 'use strict';
 // Tudo que entrou em cada versão (Ajustes → Atualizações). Mais nova primeiro. Tipos: novo, melhor, corrigido.
 const NOVIDADES = [
+  { v: "0.2.0", d: "31/12/2026", t: "Novo workspace", i: [
+    ["novo", "Identidade visual minimalista, navegação por áreas e seções contextuais."],
+    ["melhor", "Contas fixas no menu e acesso rápido no cabeçalho; todos os módulos continuam disponíveis."]] },
   { v: "0.1.25", d: "30/12/2026", t: "Identidade permanente", i: [
     ["melhor", "Tema permanente, sem animações ou calendário de decorações sazonais."],
     ["corrigido", "Ícone do Deck carregado explicitamente da própria distribuição para a bandeja e todas as janelas."],

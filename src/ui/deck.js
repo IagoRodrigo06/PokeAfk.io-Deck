@@ -8,7 +8,7 @@
  const stateAction=async(name,p)=>{const x=await call(name,p);if(x){lives=x;renderLives();return true;}return false;};
  const extAction=async(name,p)=>{const x=await call(name,p);if(Array.isArray(x)){exts=x;renderExtensions();}};
  const selectedChannel=()=>lives?.channels.find(c=>c.id===selected);
- function report(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const c=selectedChannel(),p=q('deckLivePlayer'),r=p.getBoundingClientRect();const rect=current==='lives'&&c&&lives?.enabled&&r.width>30&&r.height>30?{x:r.left,y:r.top,w:r.width,h:r.height}:null;sky.deck('lives-layout',{id:selected,rect}).catch(()=>{});});}
+ function report(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const c=selectedChannel(),p=q('deckLivePlayer'),r=p.getBoundingClientRect();const host=q('main').getBoundingClientRect();const rect=current==='lives'&&c&&lives?.enabled&&r.width>30&&r.height>30&&r.top>=host.top&&r.bottom<=host.bottom&&r.left>=host.left&&r.right<=host.right?{x:r.left,y:r.top,w:r.width,h:r.height}:null;sky.deck('lives-layout',{id:selected,rect}).catch(()=>{});});}
  function renderLives(){if(!lives)return;
   q('deckLiveStart').textContent=lives.enabled?'Pausar fila':'Iniciar fila';q('deckLiveLimit').value=lives.limit;q('deckLiveCheck').value=lives.checkMin;q('deckBonusTw').checked=lives.autoBonusTwitch;q('deckBonusKick').checked=lives.autoBonusKick;
   const filtered=lives.channels.filter(c=>c.slotId===q('deckLiveSlot').value);
@@ -40,6 +40,6 @@
  q('deckRewardOff').onclick=()=>{const c=selectedChannel();if(c)stateAction('lives-reward',{id:c.id,on:false});};
  q('deckExtSlot').onchange=renderExtensions;q('deckExtInstall').onclick=()=>extAction('extensions-install',{slot:Number(q('deckExtSlot').value)});q('deckExtRefresh').onclick=()=>extAction('extensions-get',{});q('deckExtReload').onclick=()=>{if(confirm('Recarregar somente esta conta? A conexão do jogo será reiniciada.'))extAction('extensions-reload',{slot:Number(q('deckExtSlot').value)});};
  sky.onDeckLives(x=>{lives=x;if(current==='lives')renderLives();});sky.onDeckExtensions(x=>{exts=x;if(current==='extensoes')renderExtensions();});
- window.addEventListener('resize',report);q('tab-lives').addEventListener('scroll',report,{passive:true});new ResizeObserver(report).observe(q('deckLivePlayer'));
+ window.addEventListener('resize',report);q('main').addEventListener('scroll',report,{passive:true});q('tab-lives').addEventListener('scroll',report,{passive:true});new ResizeObserver(report).observe(q('deckLivePlayer'));
  window.DeckUI={tab(t){current=t;if(t==='lives')stateAction('lives-get',{});else if(t==='extensoes')extAction('extensions-get',{});report();}};
 })();

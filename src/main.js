@@ -647,8 +647,8 @@ function ensureTray(){
 }
 function createWindow() {
   win = new BrowserWindow({
-    width: 1480, height: 920, minWidth: 1100, minHeight: 700, show: false, backgroundColor: '#101a29', icon: appIcon(), title: 'PokeAfk Deck',
-    titleBarStyle: 'hidden', titleBarOverlay: { color: '#172c40', symbolColor: '#ffffff', height: 40 },
+    width: 1480, height: 920, minWidth: 1100, minHeight: 700, show: false, backgroundColor: '#17191c', icon: appIcon(), title: 'PokeAfk Deck',
+    titleBarStyle: 'hidden', titleBarOverlay: { color: '#202226', symbolColor: '#ffffff', height: 44 },
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling:false },
   });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });

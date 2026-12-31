@@ -145,7 +145,7 @@ def main():
   z.write(ROOT/'README.txt',BASE+'README.txt')
  with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   for p in sorted(ROOT.rglob('*')):
-   if p.is_file():z.write(p,BASE+str(p.relative_to(ROOT)))
+   if p.is_file() and not set(p.relative_to(ROOT).parts).intersection({'.git','node_modules','dist','__pycache__'}):z.write(p,BASE+str(p.relative_to(ROOT)))
  for p in [full,source]:
   with zipfile.ZipFile(p) as z:assert z.testzip() is None;print(p.name,p.stat().st_size,sum(x.file_size for x in z.infolist()),len(z.infolist()))
 if __name__=='__main__':main()
