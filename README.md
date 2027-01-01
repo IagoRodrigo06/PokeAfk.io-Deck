@@ -1,12 +1,12 @@
 # PokeAfk Deck
 
-**Versão 0.2.2 · Matz · Windows x64**
+**Versão 0.2.3 · Matz · Windows x64**
 
 Aplicativo desktop independente para organizar contas do pokeAFK, analisar dados de jogo e acompanhar o progresso. Desenvolvido com Electron e JavaScript.
 
 ## Recursos
 - Até quatro contas com sessões isoladas, grade, foco e execução em segundo plano.
-- Dashboard, Hunts, simulador de rota, calculadora e metas de XP.
+- Dashboard, Hunts, simulador de rota, calculadora e metas de XP, Laboratório IV com importação de Pokémon e simulações manuais.
 - Avaliador de coleção com perfis físico/especial/híbrido/defensivo, pesos por espécie e natureza, inteligência de mercado, finanças e estoque.
 - Saúde das contas, notificações locais e integrações Discord/ntfy.
 - Gerenciador de lives Twitch/Kick, extensões locais e API de entrada autorizada.
@@ -32,7 +32,7 @@ Para gerar o instalador Windows:
 npm run build:win
 ```
 
-O instalador será produzido em `dist/`. O build depende de acesso aos pacotes npm e aos artefatos oficiais do Electron/electron-builder. O instalador novo não foi validado em Windows neste ambiente. A versão portátil 0.2.2 foi empacotada e verificada separadamente. Veja [README.txt](README.txt) para instruções de instalação, atualização e uso.
+O instalador será produzido em `dist/`. O build depende de acesso aos pacotes npm e aos artefatos oficiais do Electron/electron-builder. O instalador novo não foi validado em Windows neste ambiente. A versão portátil 0.2.3 foi empacotada e verificada separadamente. Veja [README.txt](README.txt) para instruções de instalação, atualização e uso.
 
 ## Estrutura
 
@@ -47,7 +47,7 @@ O instalador será produzido em `dist/`. O build depende de acesso aos pacotes n
 
 ## Documentação
 
-[API local](docs/DATA-API.md) · [Dashboard](docs/DASHBOARD.md) · [Coleção](docs/COLLECTION.md) · [Mercado](docs/MARKET-INTELLIGENCE.md) · [Finanças](docs/FINANCE.md) · [Recursos](docs/RESOURCES.md) · [Saúde](docs/ACCOUNT-HEALTH.md) · [Notificações](docs/NOTIFICATIONS.md) · [Desempenho](docs/PERFORMANCE.md) · [Metas XP](docs/XP-GOALS.md).
+[API local](docs/DATA-API.md) · [Dashboard](docs/DASHBOARD.md) · [Coleção](docs/COLLECTION.md) · [Mercado](docs/MARKET-INTELLIGENCE.md) · [Finanças](docs/FINANCE.md) · [Recursos](docs/RESOURCES.md) · [Saúde](docs/ACCOUNT-HEALTH.md) · [Notificações](docs/NOTIFICATIONS.md) · [Desempenho](docs/PERFORMANCE.md) · [Metas XP](docs/XP-GOALS.md) · [Laboratório IV](docs/POKEMON-LAB.md).
 
 ## Privacidade e distribuição
 
@@ -57,4 +57,4 @@ O projeto é independente do jogo e das plataformas de streaming. Consulte [LICE
 
 ## Estado da versão
 
-104 testes automatizados aprovados na versão 0.2.2. Validação de execução real em Windows, plataformas externas e extensões individuais continua necessária.
+111 testes automatizados aprovados na versão 0.2.3. Validação de execução real em Windows, plataformas externas e extensões individuais continua necessária.

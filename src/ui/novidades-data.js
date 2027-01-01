@@ -1,6 +1,10 @@
 'use strict';
 // Tudo que entrou em cada versão (Ajustes → Atualizações). Mais nova primeiro. Tipos: novo, melhor, corrigido.
 const NOVIDADES = [
+  { v: "0.2.3", d: "01/01/2027", t: "Laboratório de atributos e IVs", i: [
+    ["novo", "Importe Pokémon do time ou da caixa de qualquer conta, com nível, natureza, IVs e variante."],
+    ["novo", "Simulação de nível, comparação A/B, modos manuais e avaliação por quatro perfis."],
+    ["melhor", "Motor do jogo e modelos da calculadora fornecida, com bases históricas e modernas."]] },
   { v: "0.2.2", d: "01/01/2027", t: "Avaliação individualizada por espécie", i: [
     ["melhor", "Pesos de IV adaptados aos atributos base de cada espécie e forma."],
     ["novo", "Perfis híbrido e defensivo, com indicação dos perfis elegíveis e novos filtros."],

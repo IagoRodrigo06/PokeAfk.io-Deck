@@ -94,6 +94,7 @@ function go(t) {
   if(window.NotificationsUI)window.NotificationsUI.tab(t);
   if(window.CollectionUI)window.CollectionUI.tab(t);
   if(window.LevelGoalUI)window.LevelGoalUI.tab(t);
+  if(t!=='calc'&&window.PokemonLabUI)window.PokemonLabUI.view(false);
   if(window.DeckPerformance)window.DeckPerformance.tab(t);
 }
 const workspaceNav = DeckWorkspace.mount(document, go);
@@ -882,7 +883,7 @@ async function refresh() { const st = await sky.state(); S.store = st.store; S.a
   sky.onEvents(l => { S.events = l; renderEvents(); }); sky.onEventHit(onEventHit); renderEvents();
   renderPanel();
   sky.onPanels(l => { S.panels = l; renderPanelNav(); if (tab === 'jogo') updatePanelCells(); });
-  sky.onEngine(async e => { S.engine = e; setArt(e.art); renderEngine(); if (e.ready) { xpRows=null; await refresh(); if(S.engine!==e&&!S.engine.ready)return; fillSpecies(); renderCalc(); if (tab === 'hunts') renderHuntForm(); if (tab === 'calc') calcView(pf.view); } else { if(tab==='hunts'){runHunt();renderRota();} if(tab==='calc'){if(pf.view==='duelo')computeCalc();else showPerfectUnavailable();} } });
+  sky.onEngine(async e => { S.engine = e; setArt(e.art); renderEngine(); if (e.ready) { xpRows=null; await refresh(); if(S.engine!==e&&!S.engine.ready)return; fillSpecies(); renderCalc(); if (tab === 'hunts') renderHuntForm(); if (tab === 'calc') calcView(pf.view); } else { if(tab==='hunts'){runHunt();renderRota();} if(tab==='calc'){if(pf.view==='duelo')computeCalc();else if(pf.view==='laboratorio')window.PokemonLabUI?.engineChanged();else showPerfectUnavailable();} } });
   sky.onFeed(f => { S.store.feed.unshift(f); if (tab === 'hist') renderHist(); if (tab === 'radar') renderRadar(); if (f.kind === 'sistema') toast(f.text); });
   sky.onRadar(h => { toast(h.text, true); if (h.sound) chime(); if (tab !== 'radar') { const b = $('#radarBadge'); b.hidden = false; b.textContent = String(+b.textContent + 1); } else renderRadar(); });
   sky.onMarket(m => { $('#rSeen').textContent = `${accName(m.i)} leu ${m.n} anúncio(s) às ${hhmm(m.t)}.`; });

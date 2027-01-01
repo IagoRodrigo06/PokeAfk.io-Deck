@@ -19,6 +19,7 @@ const {HealthMonitor}=require('./deck/health');
 const {NotificationCenter,ValuableWatch}=require('./deck/notifications');
 const {createHash}=require('node:crypto');
 const {CollectionIntel}=require('./deck/collection-intel');
+const pokemonLab=require('./deck/pokemon-lab');
 const {cleanPerformance,performanceState,shouldDraw,ViewDrawing,ResourceMonitor}=require('./deck/performance');
 const {SocketTracker, accountBounds}=require('./lib/background');
 
@@ -679,6 +680,9 @@ function ipc() {
   deckHandle('performance-get',()=>({state:deckPerformance(),metrics:resourceMonitor.sample()}));
   deckHandle('performance-config',p=>{performanceConfig=cleanPerformance(p);store.set('deckPerformance',performanceConfig);publishPerformance();return deckPerformance();});
   deckHandle('collection-query',()=>collectionIntel.query());
+  deckHandle('pokemon-lab-data',()=>({ ...pokemonLab.catalogEntries(engine.catalog), accounts:pokemonLab.roster(store.get(),engine.catalog), rosterVersion:pokemonLab.rosterVersion(store.get()), engineReady:engine.ready, natures:pokemonLab.NAMES }));
+  deckHandle('pokemon-lab-roster',p=>{const d=store.get(),version=pokemonLab.rosterVersion(d);return {version,accounts:version===p.version?null:pokemonLab.roster(d,engine.catalog)};});
+  deckHandle('pokemon-lab-simulate',p=>pokemonLab.simulate(p,engine.catalog,engine.ready?mon=>engineCall('stats',mon):null));
   deckHandle('collection-export',async()=>{const r=await dialog.showSaveDialog(win,{defaultPath:'pokeafk-colecao.json',filters:[{name:'JSON',extensions:['json']}]});if(r.canceled)return false;fs.writeFileSync(r.filePath,JSON.stringify(collectionIntel.query(),null,2));return true;});
   deckHandle('notifications-query',()=>notifications.snapshot());
   deckHandle('notifications-config',p=>notifications.configure(p));

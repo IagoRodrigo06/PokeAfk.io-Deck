@@ -4,7 +4,7 @@
 // A conta roda no motor (__sky.perfect), com as fórmulas de dano, recarga e área do próprio jogo.
 
 const pf = Object.assign({ dex: 248, lv: 165, nature: -1, ivs: [22, 22, 22, 22, 22, 22], tm: true, box: true, egg: true, goal: 'coringa', regions: ['kanto', 'johto', 'hoenn'], view: 'meu', acc: 0 }, JSON.parse(localStorage.getItem('sky-perfeito') || '{}'));
-if (!['meu', 'todos', 'duelo'].includes(pf.view)) pf.view = 'meu';
+if (!['meu', 'todos', 'duelo', 'laboratorio'].includes(pf.view)) pf.view = 'meu';
 if (!(pf.acc >= 0 && pf.acc < 4)) pf.acc = 0;
 let pfQ = '', pfType = '', pfOut = null, pfSeq = 0, pfTimer = null;
 const pfSave = () => localStorage.setItem('sky-perfeito', JSON.stringify(pf));
@@ -15,10 +15,11 @@ const typeTag = t => `<span class="ty" style="--t:${TYPE_COLOR[t] || '#777'}">${
 function calcView(v) {
   pf.view = v; pfSave();
   $$('#cView button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  $('#cPerfeito').hidden = v === 'duelo'; $('#cDuelo').hidden = v !== 'duelo'; $('#cSwap').hidden = v !== 'duelo';
+  $('#cPerfeito').hidden = v === 'duelo' || v === 'laboratorio'; $('#cDuelo').hidden = v !== 'duelo'; $('#cSwap').hidden = v !== 'duelo';
   $('#cMeu').hidden = v !== 'meu'; $('#cPerfeito').classList.toggle('solo', v === 'meu');
   if (v === 'meu') renderMine();
   if (v === 'todos') renderPerfect();
+  if(window.PokemonLabUI)window.PokemonLabUI.view(v === 'laboratorio');
 }
 $$('#cView button').forEach(b => b.onclick = () => calcView(b.dataset.v));
 

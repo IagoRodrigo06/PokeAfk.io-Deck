@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="gba.css">
 <link rel="stylesheet" href="deck.css">
 <link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="pokemon-lab.css">
 </head>
 <body class="t-contas">
 <div class="bg-glow" aria-hidden="true"></div>
@@ -333,7 +334,21 @@
 
   <!-- CALCULADORA -->
   <section id="tab-calc" class="tab">
-    <div class="toolbar"><h1>Calculadora</h1><div class="seg" id="cView"><button data-v="meu" class="on">Meu Pokémon</button><button data-v="todos">Todos os Pokémon</button><button data-v="duelo">Comparar A × B</button></div><button class="ghost" id="cSwap" hidden>⇄ Trocar A e B</button></div>
+    <div class="toolbar"><h1>Calculadora</h1><div class="seg" id="cView"><button data-v="meu" class="on">Meu Pokémon</button><button data-v="todos">Todos os Pokémon</button><button data-v="duelo">Comparar A × B</button><button data-v="laboratorio">Laboratório IV</button></div><button class="ghost" id="cSwap" hidden>⇄ Trocar A e B</button></div>
+    <div id="cLab" hidden>
+      <div class="lab-head"><div><h2>Laboratório de atributos</h2><p class="muted">Simule nível, IVs e natureza dos seus Pokémon ou monte um exemplar manualmente.</p></div><button class="ghost" id="labRefresh">Atualizar coleção</button></div>
+      <div class="panel lab-settings">
+        <label>Modelo de cálculo<select id="labModel"><option value="engine">Motor do jogo</option><option value="estimate">Estimativa: +5% com IV 186</option><option value="common">Hipótese: +5% apenas comuns</option><option value="all">+5% para todos</option><option value="classic">Sem bônus extra</option><option value="custom">Ajuste personalizado</option></select></label>
+        <label>Atributos base<select id="labBase"><option value="game">Catálogo do jogo</option><option value="gen4">Históricos (até geração IV)</option><option value="modern">Modernos (base fornecida)</option></select></label>
+        <label>Bônus extra (%)<input id="labBonus" type="number" min="0" max="500" step=".1" value="5"></label>
+        <label>Arredondamento<select id="labRounding"><option value="floor">Para baixo</option><option value="round">Mais próximo</option><option value="decimal">Sem arredondamento final</option></select></label>
+        <p class="muted lab-help" id="labNotice"></p>
+      </div>
+      <div id="labCards" class="lab-cards"></div>
+      <div class="panel lab-comparison"><div class="lab-head"><h2>Comparação A × B</h2><strong id="labWinner" aria-live="polite"></strong></div><div id="labChart"></div><div class="lab-actions"><button id="labCopy" class="ghost">Copiar comparação</button><button id="labKing" class="ghost">Exemplo Kingdra</button><button id="labPrime" class="ghost">Exemplo Primeape</button><button id="labRaichu" class="ghost">Exemplo Raichu</button></div></div>
+      <details class="panel lab-details"><summary>Fórmula, dados e limitações</summary><p>Motor do jogo: usa a função de atributos do Deck quando disponível. Nos modelos manuais, HP = piso((2 × base + IV) × nível / 100) + nível + 10; demais = piso((2 × base + IV) × nível / 100) + 5; natureza aplicada e arredondada para baixo antes do bônus geral e multiplicador Shiny 1,5. EV = 0. HP de Shedinja parte de 1. A hipótese +5% com IV 186 não é confirmada para todos os casos. Modelos manuais não incluem efeitos adicionais do jogo, como signos. Base histórica/moderna: 493 espécies e 17 formas da calculadora fornecida; catálogo do jogo pode conter outros Pokémon e formas. Pontuação genética é a heurística do Avaliador para a base escolhida. Total de atributos é a soma dos seis stats, não uma medida oficial de poder de combate. Nenhuma simulação muda seu Pokémon no jogo.</p></details>
+      <p id="labFeedback" class="muted" aria-live="polite"></p>
+    </div>
     <div id="cMeu" class="panel form pf-meu"></div>
     <div id="cPerfeito" class="cols pf"><div class="panel form" id="pfForm"></div><div class="pf-main"><div class="panel" id="pfOut"></div><div class="pf-best" id="pfBest"></div><div class="panel" id="pfMore"></div></div></div>
     <div id="cDuelo" hidden>
@@ -627,6 +642,7 @@
 <script src="notifications-ui.js"></script>
 <script src="collection-ui.js"></script>
 <script src="level-goal-ui.js"></script>
+<script src="pokemon-lab-ui.js"></script>
 <script src="performance-ui.js"></script>
 </body>
 </html>

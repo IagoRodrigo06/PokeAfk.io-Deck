@@ -1,4 +1,4 @@
-POKEAFK DECK 0.2.2 | Matz
+POKEAFK DECK 0.2.3 | Matz
 Versão portátil Windows x64 - experimental
 
 1. Extraia TODO o ZIP para uma pasta própria (não execute dentro do ZIP).
@@ -37,6 +37,11 @@ Versão portátil Windows x64 - experimental
 11. Dashboard: painel consolidado das contas, comparação de saldos, coleção,
     XP, capturas, Hunts, ovos e lives. Filtros por conta e período, exportação
     JSON. Veja docs/DASHBOARD.md. O histórico de saldos começa nesta versão.
+
+12. Progressão > Calculadora > Laboratório IV: importe Pokémon de qualquer
+    conta (time ou caixa), simule níveis, IVs, natureza e Shiny, compare A/B
+    e avalie os perfis genéticos. Modo manual também disponível. O total
+    representa a soma de atributos, não poder oficial. Veja docs/POKEMON-LAB.md.
 
  RECURSOS
 Ferramentas: quatro contas, grade/foco, janelas destacadas, sincronização com
