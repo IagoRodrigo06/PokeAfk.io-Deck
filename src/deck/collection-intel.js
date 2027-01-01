@@ -1,7 +1,9 @@
 'use strict';
 // Avaliação local de IV. Não é cálculo de DPS nem avaliação monetária.
 const KEYS=['hp','atk','def','spa','spd','spe'];
-const WEIGHTS={physical:[16,40,12,0,12,20],special:[16,0,12,40,12,20],mixed:[15,25,10,25,10,15]};
+const WEIGHTS={physical:[16,40,12,0,12,20],special:[16,0,12,40,12,20],mixed:[15,25,10,25,10,15],defensive:[30,8,24,8,24,6]};
+const ROLES=Object.keys(WEIGHTS);
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 // Nature names come from the live game catalog, not an assumed numeric order.
 const NATURE_EFFECTS={
  hardy:[],lonely:['atk','def'],brave:['atk','spe'],adamant:['atk','spa'],naughty:['atk','spd'],
@@ -27,9 +29,31 @@ function roleFor(base){
  if(base.spa>=base.atk*1.15)return 'special';
  return 'mixed';
 }
-function weighted(ivs,role){
- const w=WEIGHTS[role];
- return ivs&&w?Math.round(ivs.reduce((sum,v,i)=>sum+v*w[i],0)/31*10)/10:null;
+// Relative base attributes adapt the profile, not the IVs themselves.
+ // Keep all weights in percent, normalized to exactly 100, with deterministic rounding.
+function weightsFor(base,role){
+ const template=WEIGHTS[role];
+ if(!base||!template)return null;
+ const dominant=Math.max(base.atk,base.spa);
+ const raw=template.map((w,i)=>{
+  if(!w)return 0;
+  const key=KEYS[i];
+  if(key==='spe')return w*clamp(base.spe/80,.35,1.5);
+  if(key==='atk'||key==='spa'){
+   // The relevant attack stays important regardless of absolute power.
+   return role==='mixed'||role==='defensive'?w*base[key]/dominant:w;
+  }
+  return w*clamp(Math.sqrt(base[key]/80),.7,1.4);
+ });
+ const sum=raw.reduce((a,b)=>a+b,0),scaled=raw.map(v=>100*v/sum);
+ const w=scaled.map(Math.floor);let remaining=100-w.reduce((a,b)=>a+b,0);
+ const order=scaled.map((v,i)=>({i,f:v-w[i]})).sort((a,b)=>b.f-a.f||a.i-b.i);
+ for(let i=0;i<remaining;i++)w[order[i].i]++;
+ return w;
+}
+function weighted(ivs,role,base){
+ const w=base?weightsFor(base,role):WEIGHTS[role];
+ return ivs&&w?round(ivs.reduce((sum,v,i)=>sum+v*w[i],0)/31):null;
 }
 function natureName(m,catalog){
  const n=m.nature;
@@ -39,33 +63,49 @@ function natureEffect(name){
  const key=String(name||'').trim().toLowerCase();
  return Object.hasOwn(NATURE_EFFECTS,key)?NATURE_EFFECTS[key]:null;
 }
-function profile(ivs,role,effect){
- const ivScore=weighted(ivs,role);
- if(ivScore===null)return null;
- const w=WEIGHTS[role];
- // A 10% nature modifier on a stat translates into up to 10% of its profile weight.
- // Keep the raw IV quality separate and the combined score bounded.
- const adjustment=effect?.length?round((w[KEYS.indexOf(effect[0])]-w[KEYS.indexOf(effect[1])])*.1):0;
- return {ivScore,natureAdjustment:effect===null?null:adjustment,score:round(Math.max(0,Math.min(100,ivScore+adjustment)))};
+function profile(ivs,role,effect,base,eligible){
+ const weights=weightsFor(base,role);
+ if(!ivs||!weights)return null;
+ const ivScore=round(ivs.reduce((sum,v,i)=>sum+v*weights[i],0)/31);
+ const adjustment=effect?.length?round((weights[KEYS.indexOf(effect[0])]-weights[KEYS.indexOf(effect[1])])*.1):0;
+ const perfectIVs=ivs.every((v,i)=>!weights[i]||v===31);
+ // A positive nature may improve the score but cannot turn imperfect relevant IVs into 100%.
+ const score=round(clamp(ivScore+adjustment,0,perfectIVs?100:99.9));
+ return {weights,ivScore,natureAdjustment:effect===null?null:adjustment,score,eligible,perfectIVs};
 }
-function preferredRole(baseRole,profiles){
- if(baseRole!=='mixed'||!profiles.physical||!profiles.special)return baseRole;
- const p=profiles.physical.score,s=profiles.special.score,m=profiles.mixed.score;
- // Keep genuinely balanced specimens mixed; otherwise prefer the better single attack.
- if(Math.abs(p-s)<=3&&m>=Math.max(p,s)-3)return 'mixed';
- return p>=s?'physical':'special';
+function eligibleRoles(base,ivs){
+ if(!base)return [];
+ const dominant=Math.max(base.atk,base.spa),ratio=Math.min(base.atk,base.spa)/dominant;
+ const bulk=(base.hp+base.def+base.spd)/3;
+ const result=[base.atk>=base.spa?'physical':'special'];
+ // Alternative single attack requires a credible base stat; mixed can tolerate a wider gap.
+ if(ratio>=.8)result.push(result[0]==='physical'?'special':'physical');
+ if(ratio>=.7&&(!ivs||Math.min(ivs[1],ivs[3])>=20))result.push('mixed');
+ // Tank candidates need substantial bulk relative to their strongest attack.
+ if(bulk>=90&&bulk>=dominant*.9)result.push('defensive');
+ return result;
+}
+function preferredRole(baseRole,profiles,eligible){
+ if(!eligible.length||!profiles[eligible[0]])return baseRole;
+ const best=eligible.slice().sort((a,b)=>profiles[b].score-profiles[a].score||eligible.indexOf(a)-eligible.indexOf(b))[0];
+ // Prefer the hybrid when both base attacks are competitive and the specimen is genuinely balanced.
+ if(baseRole==='mixed'&&eligible.includes('mixed')&&
+    Math.abs(profiles.physical.score-profiles.special.score)<=3&&profiles.mixed.score>=profiles[best].score-2)return 'mixed';
+ return best;
+}
+function tierFor(score){
+ return score===null?'unknown':score===100?'profilePerfect':score>=95?'elite':score>=88?'great':score>=80?'veryGood':score>=75?'good':score>=60?'fair':'weak';
 }
 function evaluate(m,s,catalog){
  const ivs=validIVs(m.ivs),total=ivs?ivs.reduce((a,b)=>a+b,0):null,base=baseFor(s,m.form),baseRole=roleFor(base);
- const nature=natureName(m,catalog),effect=natureEffect(nature);
- const profiles=Object.fromEntries(Object.keys(WEIGHTS).map(r=>[r,base?profile(ivs,r,effect):null]));
- const role=preferredRole(baseRole,profiles),chosen=profiles[role],score=chosen?.score??null;
- const tier=score===null?'unknown':score>=95?'elite':score>=88?'great':score>=78?'good':'common';
+ const nature=natureName(m,catalog),effect=natureEffect(nature),eligible=eligibleRoles(base,ivs);
+ const profiles=Object.fromEntries(ROLES.map(r=>[r,base?profile(ivs,r,effect,base,eligible.includes(r)):null]));
+ const role=preferredRole(baseRole,profiles,eligible),chosen=profiles[role],score=chosen?.score??null,tier=tierFor(score);
  const name=text(s?.name)||'#'+m.dex;
- return {dex:m.dex,name,form:formKey(m.form)||null,level:Number.isFinite(m.lv)?m.lv:null,shiny:!!m.shiny,favorite:!!m.fav,ivs,total,role,baseRole,score,tier,profiles,physicalScore:profiles.physical?.score??null,specialScore:profiles.special?.score??null,mixedScore:profiles.mixed?.score??null,ivScore:chosen?.ivScore??null,natureAdjustment:chosen?.natureAdjustment??null,natureKnown:effect!==null,baseAttack:base?.atk??null,baseSpecial:base?.spa??null,nature,perfect:total===186,highTotal:total!==null&&total>=170,priority:score!==null&&score>=88};
+ return {dex:m.dex,name,form:formKey(m.form)||null,level:Number.isFinite(m.lv)?m.lv:null,shiny:!!m.shiny,favorite:!!m.fav,ivs,total,role,baseRole,score,tier,profiles,eligibleRoles:eligible,physicalScore:profiles.physical?.score??null,specialScore:profiles.special?.score??null,mixedScore:profiles.mixed?.score??null,defensiveScore:profiles.defensive?.score??null,ivScore:chosen?.ivScore??null,natureAdjustment:chosen?.natureAdjustment??null,natureKnown:effect!==null,baseAttack:base?.atk??null,baseSpecial:base?.spa??null,baseStats:base,nature,perfect:total===186,perfectProfile:tier==='profilePerfect',highTotal:total!==null&&total>=170,priority:score!==null&&score>=88};
 }
 function summarize(rows){
- return {total:rows.length,shiny:rows.filter(r=>r.shiny).length,perfect:rows.filter(r=>r.perfect).length,highTotal:rows.filter(r=>r.highTotal).length,elite:rows.filter(r=>r.tier==='elite').length,great:rows.filter(r=>r.tier==='great').length,knownIV:rows.filter(r=>r.ivs).length,knownRole:rows.filter(r=>r.role!=='unknown').length,unrated:rows.filter(r=>r.score===null).length};
+ return {total:rows.length,shiny:rows.filter(r=>r.shiny).length,perfect:rows.filter(r=>r.perfect).length,highTotal:rows.filter(r=>r.highTotal).length,elite:rows.filter(r=>r.tier==='elite'||r.tier==='profilePerfect').length,great:rows.filter(r=>r.tier==='great').length,knownIV:rows.filter(r=>r.ivs).length,knownRole:rows.filter(r=>r.role!=='unknown').length,unrated:rows.filter(r=>r.score===null).length};
 }
 class CollectionIntel{
  constructor({store,catalog,accounts,now=Date.now}){this.store=store;this.catalog=catalog;this.accounts=accounts;this.now=now;this.cache=Array(4);this.lastCatalog=undefined;this.species=new Map();}
@@ -99,4 +139,4 @@ class CollectionIntel{
   return {generatedAt:now,catalogReady:this.species.size>0,summary:summarize(result),accounts,rows:result};
  }
 }
-module.exports={CollectionIntel,evaluate,validIVs,roleFor,weighted,baseFor,summarize};
+module.exports={CollectionIntel,evaluate,validIVs,roleFor,weighted,weightsFor,eligibleRoles,tierFor,baseFor,summarize};

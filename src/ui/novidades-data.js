@@ -1,6 +1,10 @@
 'use strict';
 // Tudo que entrou em cada versão (Ajustes → Atualizações). Mais nova primeiro. Tipos: novo, melhor, corrigido.
 const NOVIDADES = [
+  { v: "0.2.2", d: "01/01/2027", t: "Avaliação individualizada por espécie", i: [
+    ["melhor", "Pesos de IV adaptados aos atributos base de cada espécie e forma."],
+    ["novo", "Perfis híbrido e defensivo, com indicação dos perfis elegíveis e novos filtros."],
+    ["melhor", "Sete faixas de qualidade e nota 100 reservada aos IVs relevantes perfeitos."]] },
   { v: "0.2.1", d: "31/12/2026", t: "Avaliação inteligente de Pokémon", i: [
     ["melhor", "Perfis físico, especial e misto com leitura de natureza e IVs estratégicos."],
     ["corrigido", "Pokémon de base mista recebem a função mais adequada; o ataque não utilizado não penaliza a nota."],

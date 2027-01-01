@@ -1,4 +1,4 @@
-POKEAFK DECK 0.2.1 | Matz
+POKEAFK DECK 0.2.2 | Matz
 Versão portátil Windows x64 - experimental
 
 1. Extraia TODO o ZIP para uma pasta própria (não execute dentro do ZIP).
@@ -124,3 +124,5 @@ com limite liberado e taxa após bônus/penalidades. Sem curva abaixo de
 0.2.0: nova interface de workspace, seis áreas de navegação e acesso fixo a Contas. Os recursos existentes são mantidos em subabas.
 
 0.2.1: avaliador com notas por perfil e natureza; Shinies e IV total independentes da nota competitiva.
+
+0.2.2: pesos por espécie e forma, perfis híbrido e defensivo elegíveis, sete faixas de avaliação e pesos dos IVs visíveis.
